@@ -71,6 +71,15 @@ provenance:
   retrieved: Date de récupération
   fixture: Fixture
   configuration: Configuration
+history:
+  heading: Historique
+  intro: >-
+    Le plus grand écart de chaque vérification dans chaque version d'Astronoby, depuis la première version qui a publié un rapport.
+    Pour les positions et les phases, c'est le plus grand angle sur tous les corps, et pour les événements le plus grand écart en temps.
+    Une case rouge signale que cet écart dépasse sa tolérance, ou que des événements n'ont été trouvés que d'un seul côté.
+  check: Vérification
+  unit: Unité
+  failed: erreur
 failed:
   heading: Vérifications qui n'ont pas pu être lancées
 reproduce:

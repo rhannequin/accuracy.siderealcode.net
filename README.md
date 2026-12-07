@@ -2,7 +2,7 @@
 
 Source of [accuracy.siderealcode.net](https://accuracy.siderealcode.net/), a page in English and French that compares [Astronoby](https://github.com/rhannequin/astronoby) with [Opale](https://opale.imcce.fr/), the ephemeris service of the Paris Observatory.
 
-Astronoby runs the comparison with `rake accuracy:compare` and attaches the result, `accuracy-report.json`, to each of its GitHub releases. This repository reads the report of the latest release and renders it with Ruby and ERB. The sentences of the page live in `locales/en.yml` and `locales/fr.yml`. The build fails when the French file has no name for a check, a body or an event of the report, so that the French page never falls back to English.
+Astronoby runs the comparison with `rake accuracy:compare` and attaches the result, `accuracy-report.json`, to each of its GitHub releases. This repository reads the reports of every release and renders them with Ruby and ERB: the latest one in detail, and a history of the largest difference of each check in each release. The sentences of the page live in `locales/en.yml` and `locales/fr.yml`. The build fails when the French file has no name for a check, a body or an event of a report, so that the French page never falls back to English, and CI builds the page from the release reports on every pull request to catch it. It also fails on a report whose `schema_version` it does not read: when Astronoby changes the format of its report, this repository has to learn the new one before the page can update.
 
 ## Usage
 
@@ -12,7 +12,7 @@ bundle exec rake          # tests and Standard
 bundle exec rake build    # fetch the release reports and build _site
 ```
 
-To build from a report that no release has yet, for example one written by `rake accuracy:compare` in a local checkout of Astronoby:
+To build from reports that no release has yet, for example one written by `rake accuracy:compare` in a local checkout of Astronoby, give their paths separated by commas:
 
 ```sh
 REPORT=../astronoby/tmp/accuracy/report.json bundle exec rake build

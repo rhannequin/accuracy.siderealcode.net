@@ -46,25 +46,25 @@ class TestReleaseReports < Minitest::Test
     end
   end
 
-  def test_picks_the_highest_version_as_the_latest
+  def test_reads_every_downloaded_report
     data = JSON.parse(File.read(FIXTURE_REPORT))
 
     Dir.mktmpdir do |directory|
-      %w[0.9.0 0.13.0 0.12.1].each do |version|
+      %w[0.9.0 0.13.0].each do |version|
         data["subject"]["version"] = version
         File.write(File.join(directory, "v#{version}.json"), JSON.generate(data))
       end
       reports = AccuracySite::ReleaseReports.new(directory: directory, github: nil)
 
-      assert_equal "0.13.0", reports.latest.version
+      assert_equal %w[0.13.0 0.9.0].sort, reports.all.map(&:version).sort
     end
   end
 
-  def test_has_no_latest_report_before_the_first_one
+  def test_has_no_report_before_the_first_one
     Dir.mktmpdir do |directory|
       reports = AccuracySite::ReleaseReports.new(directory: directory, github: nil)
 
-      assert_nil reports.latest
+      assert_empty reports.all
     end
   end
 end

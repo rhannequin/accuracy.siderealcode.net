@@ -16,7 +16,7 @@ class TestReport < Minitest::Test
   def test_rejects_an_unknown_schema
     data = JSON.parse(File.read(FIXTURE_REPORT)).merge("schema_version" => 2)
 
-    assert_raises(ArgumentError) { AccuracySite::Report.new(data) }
+    assert_raises(AccuracySite::Report::UnsupportedSchema) { AccuracySite::Report.new(data) }
   end
 
   def test_keeps_checks_that_raised_apart

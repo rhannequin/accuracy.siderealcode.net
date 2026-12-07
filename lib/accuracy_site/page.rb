@@ -11,10 +11,11 @@ module AccuracySite
     LICENCE_URL = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     AUTHOR_URL = "https://rhannequ.in/"
 
-    attr_reader :report, :locale
+    attr_reader :history, :report, :locale
 
-    def initialize(report, locale: Locale.new("en"))
-      @report = report
+    def initialize(history, locale: Locale.new("en"))
+      @history = history
+      @report = history.latest
       @locale = locale
     end
 
@@ -92,8 +93,19 @@ module AccuracySite
       "#{REPOSITORY_URL}/commit/#{report.commit}"
     end
 
-    def release_url
-      "#{REPOSITORY_URL}/releases/tag/v#{report.version}"
+    def release_url(version = report.version)
+      "#{REPOSITORY_URL}/releases/tag/v#{version}"
+    end
+
+    def history_cell(cell)
+      return "" unless cell
+      return t("history.failed") if cell.failed
+
+      figure(cell.value)
+    end
+
+    def detailed?(check)
+      report.checks.any? { it.name == check.name && !it.error }
     end
 
     def docs_url

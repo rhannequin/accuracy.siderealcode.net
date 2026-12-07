@@ -8,7 +8,7 @@ class TestSite < Minitest::Test
     report = AccuracySite::Report.load(FIXTURE_REPORT)
 
     Dir.mktmpdir do |directory|
-      AccuracySite::Site.build(report, directory)
+      AccuracySite::Site.build([report], directory)
 
       english = File.read(File.join(directory, "index.html"))
       french = File.read(File.join(directory, "fr", "index.html"))

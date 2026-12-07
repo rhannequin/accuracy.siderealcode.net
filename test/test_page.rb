@@ -6,7 +6,7 @@ class TestPage < Minitest::Test
   def test_renders_the_version_the_credit_and_the_reproduction_steps
     report = AccuracySite::Report.load(FIXTURE_REPORT)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     assert_includes html, "Astronoby #{report.version}"
     assert_includes html, "Licence Ouverte 2.0"
@@ -19,7 +19,7 @@ class TestPage < Minitest::Test
     data["checks"].first["description"] = "<script>alert(1)</script>"
     report = AccuracySite::Report.new(data)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     refute_includes html, "<script>alert(1)</script>"
     assert_includes html, "&lt;script&gt;"
@@ -30,7 +30,7 @@ class TestPage < Minitest::Test
     data["checks"].first["results"].first["within_tolerance"] = false
     report = AccuracySite::Report.new(data)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     assert_includes html, %(class="over")
   end
@@ -45,7 +45,7 @@ class TestPage < Minitest::Test
     }
     report = AccuracySite::Report.new(data)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     assert_includes html, "1 check is over its tolerance, and 1 check could not run."
   end
@@ -54,7 +54,7 @@ class TestPage < Minitest::Test
     data = JSON.parse(File.read(FIXTURE_REPORT)).merge("complete" => false)
     report = AccuracySite::Report.new(data)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     assert_includes html, "every check that ran is within its tolerance."
     assert_includes html, "does not cover every check"
@@ -65,7 +65,7 @@ class TestPage < Minitest::Test
     data["subject"]["dependencies"]["horologium"] = nil
     report = AccuracySite::Report.new(data)
 
-    html = AccuracySite::Page.new(report).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
 
     assert_includes html, "<dd>not loaded</dd>"
   end
@@ -73,7 +73,7 @@ class TestPage < Minitest::Test
   def test_renders_every_sentence_in_french
     report = AccuracySite::Report.load(FIXTURE_REPORT)
 
-    html = AccuracySite::Page.new(report, locale: AccuracySite::Locale.new("fr")).render
+    html = AccuracySite::Page.new(AccuracySite::History.new([report]), locale: AccuracySite::Locale.new("fr")).render
 
     assert_includes html, %(<html lang="fr">)
     assert_includes html, "Précision d&#39;Astronoby"

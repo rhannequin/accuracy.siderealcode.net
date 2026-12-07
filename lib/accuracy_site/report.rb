@@ -4,6 +4,8 @@ module AccuracySite
   class Report
     SCHEMA_VERSION = 1
 
+    class UnsupportedSchema < StandardError; end
+
     attr_reader :checks
 
     def self.load(path)
@@ -12,8 +14,9 @@ module AccuracySite
 
     def initialize(data)
       unless data["schema_version"] == SCHEMA_VERSION
-        raise ArgumentError,
-          "Unsupported report schema: #{data["schema_version"].inspect}"
+        raise UnsupportedSchema,
+          "Report schema #{data["schema_version"].inspect} is not supported, " \
+          "this page reads schema #{SCHEMA_VERSION}"
       end
 
       @data = data

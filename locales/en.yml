@@ -70,6 +70,15 @@ provenance:
   retrieved: Retrieved on
   fixture: Fixture
   configuration: Configuration
+history:
+  heading: History
+  intro: >-
+    The largest difference of each check in each release of Astronoby, since the first release that published a report.
+    For positions and phases, it is the largest angle over all bodies, and for events the largest difference in time.
+    A red cell means that difference is over its tolerance, or that some events were found on one side only.
+  check: Check
+  unit: Unit
+  failed: error
 failed:
   heading: Checks that could not run
 reproduce:

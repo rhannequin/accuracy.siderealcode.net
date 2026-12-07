@@ -210,6 +210,36 @@
 <% end -%>
         </section>
 
+        <section id="history">
+          <h2><%= t("history.heading") %></h2>
+          <p><%= t("history.intro") %></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><%= t("history.check") %></th>
+                  <th scope="col"><%= t("history.unit") %></th>
+<% history.reports.each do |past| -%>
+                  <th scope="col" class="number"><a href="<%= release_url(past.version) %>"><%= h past.version %></a></th>
+<% end -%>
+                </tr>
+              </thead>
+              <tbody>
+<% history.checks.each do |check| -%>
+                <tr>
+                  <th scope="row"><% if detailed?(check) %><a href="#<%= h check.name %>"><%= check_name(check) %></a><% else %><%= check_name(check) %><% end %></th>
+                  <td><%= h check.unit %></td>
+<% history.reports.each do |past| -%>
+<% cell = history.cell(check, past) -%>
+                  <td class="number <%= status(cell.within_tolerance) if cell %>"><%= history_cell(cell) %></td>
+<% end -%>
+                </tr>
+<% end -%>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
 <% if report.failed_checks.any? -%>
         <section>
           <h2><%= t("failed.heading") %></h2>

@@ -34,6 +34,13 @@ jobs:
           REPORT: test/fixtures/report.json
       - name: Validate HTML
         run: npx --yes html-validate "_site/**/*.html"
+      - name: Build from the release reports
+        run: bundle exec rake build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate HTML of the release reports
+        if: ${{ hashFiles('_site/index.html') != '' }}
+        run: npx --yes html-validate "_site/**/*.html"
 
   deploy:
     needs: check

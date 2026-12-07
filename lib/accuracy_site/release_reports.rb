@@ -27,9 +27,5 @@ module AccuracySite
     def all
       Dir[File.join(@directory, "*.json")].map { Report.load(it) }
     end
-
-    def latest
-      all.max_by { Gem::Version.new(it.version) }
-    end
   end
 end

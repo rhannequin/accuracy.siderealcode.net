@@ -5,21 +5,23 @@ require "standard/rake"
 
 Minitest::TestTask.create
 
-desc "Build the page into _site from the latest release report, or from REPORT"
+desc "Build the page into _site from the release reports, or from REPORT " \
+  "(one or more paths separated by commas)"
 task :build do
   require_relative "lib/accuracy_site"
 
-  report = if ENV["REPORT"]
-    AccuracySite::Report.load(ENV["REPORT"])
+  paths = ENV.fetch("REPORT", "").split(",").map(&:strip).reject(&:empty?)
+  reports = if paths.any?
+    paths.map { AccuracySite::Report.load(it) }
   else
-    reports = AccuracySite::ReleaseReports.new(directory: "data/astronoby")
-    reports.fetch
-    reports.latest
+    release_reports = AccuracySite::ReleaseReports.new(directory: "data/astronoby")
+    release_reports.fetch
+    release_reports.all
   end
 
-  if report
-    AccuracySite::Site.build(report, "_site")
-    puts "Built Astronoby #{report.version} into _site"
+  if reports.any?
+    AccuracySite::Site.build(reports, "_site")
+    puts "Built #{reports.size} report(s) into _site"
   else
     FileUtils.rm_rf("_site")
     puts "No release of #{AccuracySite::ReleaseReports::REPOSITORY} " \

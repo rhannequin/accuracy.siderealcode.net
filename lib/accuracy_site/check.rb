@@ -35,6 +35,29 @@ module AccuracySite
       results.find { it.fetch("body") == body }
     end
 
+    def headline
+      if positions? then "angle"
+      elsif illumination? then "phase_angle"
+      elsif events? then "time"
+      end
+    end
+
+    def largest
+      results.filter_map { it.dig("quantities", headline, "max") }.max
+    end
+
+    def unit
+      results.first&.dig("quantities", headline, "unit")
+    end
+
+    def headline_within_tolerance?
+      results.all? do |result|
+        quantity = result.dig("quantities", headline)
+        unmatched = result.fetch("missing", []) + result.fetch("extra", [])
+        unmatched.empty? && (quantity["max"].nil? || quantity["max"] <= quantity["tolerance"])
+      end
+    end
+
     private
 
     def quantity?(name)
