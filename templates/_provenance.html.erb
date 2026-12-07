@@ -6,7 +6,7 @@
               <dt><%= t("provenance.retrieved") %></dt>
               <dd><%= date(Time.iso8601(check.reference.fetch("retrieved_at"))) %></dd>
               <dt><%= t("provenance.fixture") %></dt>
-              <dd><a href="<%= source_url(check.reference.fetch("fixture")) %>"><code><%= h check.reference.fetch("fixture") %></code></a></dd>
+              <dd><a href="<%= h source_url(check.reference.fetch("fixture")) %>"><code><%= h check.reference.fetch("fixture") %></code></a></dd>
 <% unless check.configuration.empty? -%>
               <dt><%= t("provenance.configuration") %></dt>
               <dd><code><%= h configuration(check) %></code></dd>

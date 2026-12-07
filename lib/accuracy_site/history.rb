@@ -45,12 +45,18 @@ module AccuracySite
 
       Cell.new(
         value: found.largest(row.quantity),
-        within_tolerance: found.quantity_within_tolerance?(row.quantity),
+        within_tolerance: within_tolerance?(found, row.quantity),
         failed: false
       )
     end
 
     private
+
+    def within_tolerance?(check, quantity)
+      return false if library.astronoby? && !check.within_tolerance?
+
+      check.quantity_within_tolerance?(quantity)
+    end
 
     def copies(check)
       reports.flat_map(&:checks).select { it.name == check.name && !it.error }

@@ -89,7 +89,7 @@ class TestHistory < Minitest::Test
     refute_includes html, ">error<"
   end
 
-  def test_colours_a_cell_from_the_difference_it_shows
+  def test_colours_a_cell_over_when_a_quantity_it_does_not_show_is_over
     report = report_for(version: "0.14.0") do |data|
       horizontal = data["checks"].find { it["name"] == "horizontal" }
       horizontal["within_tolerance"] = false
@@ -98,7 +98,7 @@ class TestHistory < Minitest::Test
     history = AccuracySite::History.new([report])
     horizontal = history.rows.find { it.check.name == "horizontal" }
 
-    assert history.cell(horizontal, report).within_tolerance
+    refute history.cell(horizontal, report).within_tolerance
   end
 
   def test_colours_a_cell_with_unmatched_events

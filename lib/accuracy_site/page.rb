@@ -54,6 +54,8 @@ module AccuracySite
     end
 
     def link(text, url)
+      return h(text) unless url?(url)
+
       %(<a href="#{h url}">#{h text}</a>)
     end
 
@@ -167,11 +169,6 @@ module AccuracySite
 
     def status(within_tolerance)
       within_tolerance ? "within" : "over"
-    end
-
-    def angle_status(result)
-      angle = result.dig("quantities", "angle")
-      status(angle["max"].nil? || angle["max"] <= angle["tolerance"])
     end
 
     def verdict

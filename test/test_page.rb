@@ -35,6 +35,39 @@ class TestPage < Minitest::Test
     assert_includes html, %(class="over")
   end
 
+  def test_marks_a_summary_cell_over_when_a_quantity_it_does_not_show_is_over
+    data = JSON.parse(File.read(FIXTURE_REPORT))
+    result = data["checks"].first["results"].first
+    result["within_tolerance"] = false
+    result["quantities"]["range"]["max"] = 1_000.0
+    report = AccuracySite::Report.new(data)
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
+
+    assert_includes html, %(class="number over")
+  end
+
+  def test_links_only_to_web_addresses
+    data = JSON.parse(File.read(FIXTURE_REPORT))
+    data["reference"]["url"] = "javascript:alert(1)"
+    report = AccuracySite::Report.new(data)
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
+
+    refute_includes html, "javascript:"
+  end
+
+  def test_escapes_paths_from_the_report_in_links
+    data = JSON.parse(File.read(FIXTURE_REPORT))
+    data["checks"].first["reference"]["fixture"] = %(a.csv" onclick="alert(1))
+    data["subject"]["commit"] = %(abc" onclick="alert(1))
+    report = AccuracySite::Report.new(data)
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
+
+    refute_includes html, %(" onclick=")
+  end
+
   def test_says_which_checks_are_over_tolerance_or_could_not_run
     data = JSON.parse(File.read(FIXTURE_REPORT))
     data["checks"].first["within_tolerance"] = false

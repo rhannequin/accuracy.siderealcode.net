@@ -112,7 +112,7 @@
 <% end -%>
 <% if check.reference["fixture"] -%>
               <dt><%= t("provenance.fixture") %></dt>
-              <dd><a href="<%= source_url(check.reference["fixture"]) %>"><code><%= h check.reference["fixture"] %></code></a></dd>
+              <dd><a href="<%= h source_url(check.reference["fixture"]) %>"><code><%= h check.reference["fixture"] %></code></a></dd>
 <% end -%>
 <% unless check.configuration.compact.empty? -%>
               <dt><%= t("provenance.configuration") %></dt>
@@ -137,7 +137,7 @@
                   <th scope="col"><%= t("history.check") %></th>
                   <th scope="col"><%= t("history.unit") %></th>
 <% history.reports.each do |past| -%>
-                  <th scope="col" class="number"><a href="<%= release_url(past.version) %>"><%= h past.version %></a></th>
+                  <th scope="col" class="number"><a href="<%= h release_url(past.version) %>"><%= h past.version %></a></th>
 <% end -%>
                 </tr>
               </thead>
@@ -179,7 +179,7 @@ bundle install
           <p><%= t("library.report", path: "<code>tmp/accuracy/report.json</code>") %></p>
           <dl class="facts">
             <dt><%= t("reproduce.commit") %></dt>
-            <dd><% if report.commit %><a href="<%= commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
+            <dd><% if report.commit %><a href="<%= h commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
             <dt><%= t("reproduce.ruby") %></dt>
             <dd><%= h report.ruby %></dd>
 <% report.dependencies.each do |name, version| -%>

@@ -40,7 +40,7 @@
                   <th scope="row"><a href="#<%= h check.name %>"><%= check_name(check) %></a></th>
 <% report.bodies.each do |body| -%>
 <% result = check.result_for(body) -%>
-                  <td class="number <%= angle_status(result) if result %>"><%= result ? figure(result.dig("quantities", "angle", "max")) : "" %></td>
+                  <td class="number <%= status(result.fetch("within_tolerance")) if result %>"><%= result ? figure(result.dig("quantities", "angle", "max")) : "" %></td>
 <% end -%>
                 </tr>
 <% end -%>
@@ -196,7 +196,7 @@
                   <th scope="col"><%= t("history.check") %></th>
                   <th scope="col"><%= t("history.unit") %></th>
 <% history.reports.each do |past| -%>
-                  <th scope="col" class="number"><a href="<%= release_url(past.version) %>"><%= h past.version %></a></th>
+                  <th scope="col" class="number"><a href="<%= h release_url(past.version) %>"><%= h past.version %></a></th>
 <% end -%>
                 </tr>
               </thead>
@@ -238,7 +238,7 @@ bundle install
           <p><%= t("reproduce.outro", path: "<code>tmp/accuracy/report.json</code>") %></p>
           <dl class="facts">
             <dt><%= t("reproduce.commit") %></dt>
-            <dd><% if report.commit %><a href="<%= commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
+            <dd><% if report.commit %><a href="<%= h commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
             <dt><%= t("reproduce.ruby") %></dt>
             <dd><%= h report.ruby %></dd>
 <% report.dependencies.each do |name, version| -%>
