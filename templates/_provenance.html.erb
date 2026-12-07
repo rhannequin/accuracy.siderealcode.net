@@ -1,0 +1,14 @@
+            <dl class="facts">
+              <dt><%= t("provenance.endpoint") %></dt>
+              <dd><code><%= h check.reference.fetch("endpoint") %></code></dd>
+              <dt><%= t("provenance.version") %></dt>
+              <dd><%= t("provenance.version_value", api: h(check.reference.fetch("api_version")), library: h(check.reference.fetch("library_version"))) %></dd>
+              <dt><%= t("provenance.retrieved") %></dt>
+              <dd><%= date(Time.iso8601(check.reference.fetch("retrieved_at"))) %></dd>
+              <dt><%= t("provenance.fixture") %></dt>
+              <dd><a href="<%= source_url(check.reference.fetch("fixture")) %>"><code><%= h check.reference.fetch("fixture") %></code></a></dd>
+<% unless check.configuration.empty? -%>
+              <dt><%= t("provenance.configuration") %></dt>
+              <dd><code><%= h configuration(check) %></code></dd>
+<% end -%>
+            </dl>

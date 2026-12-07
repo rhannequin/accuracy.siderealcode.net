@@ -1,0 +1,94 @@
+name: English
+path: /
+decimal_separator: "."
+thousands_separator: ","
+not_available: n/a
+date: "%{day} %{month} %{year}"
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+title: Accuracy of Astronoby
+description: How close Astronoby %{version} is to Opale, the ephemeris service of the Paris Observatory, step by step.
+intro: >-
+  %{astronoby} is a Ruby library for astronomical calculations.
+  This page compares it, one step of the calculation at a time, with %{opale}, the ephemeris service of the %{observatory}.
+  Both sides read the same ephemeris, %{theory}, so any difference comes from the models and the code.
+observatory: Paris Observatory
+observatory_url: https://www.observatoiredeparis.psl.eu/en/
+measured: "%{release}, measured on %{date}:"
+verdict:
+  all_within: every check is within its tolerance.
+  all_ran_within: every check that ran is within its tolerance.
+  over_one: 1 check is over its tolerance
+  over_other: "%{count} checks are over their tolerance"
+  failed_one: 1 check could not run
+  failed_other: "%{count} checks could not run"
+  joiner: ", and "
+dirty: This report was generated from uncommitted changes.
+partial: This report does not cover every check, so these figures are only part of the comparison.
+positions:
+  heading: Positions
+  intro: >-
+    For each body, the angle between the position Astronoby computes and the one Opale gives, at the same instants.
+    One milliarcsecond (mas) is the size of a one-euro coin seen from about 4,800 km.
+    The rows that mention IAU 2006/2000A use that more precise nutation model, which Astronoby offers as an option.
+  caption: Largest angle, in milliarcseconds
+  step: Step
+  angle: Angle (mas)
+  distance: Distance (m)
+  excluded: "%{count} samples are left out of these statistics, for a difference %{docs} explains."
+  docs: the documentation
+phases:
+  heading: Phases
+  intro: The phase angle and the illuminated fraction of the disk, seen from the centre of the Earth.
+  phase_angle: Phase angle (mas)
+  illuminated_fraction: Illuminated fraction
+events:
+  heading: Events
+  intro: >-
+    For each event Opale gives, the difference in time with the nearest event of the same kind Astronoby finds.
+    Opale gives most events to the second and some to a tenth of a second, so differences up to half of that come from rounding alone.
+  event: Event
+  count: Events
+  max: Max (s)
+  rms: RMS (s)
+  p99: P99 (s)
+  mean: Mean (s)
+  tolerance: Tolerance (s)
+  unmatched: Unmatched
+columns:
+  body: Body
+  instants: Instants
+  max: Max
+  rms: RMS
+  p99: P99
+  tolerance: Tolerance
+source: Source
+source_of: Source of %{check}
+provenance:
+  endpoint: Opale endpoint
+  version: Opale version
+  version_value: API %{api}, library %{library}
+  retrieved: Retrieved on
+  fixture: Fixture
+  configuration: Configuration
+failed:
+  heading: Checks that could not run
+reproduce:
+  heading: Reproduce
+  intro: The comparison reads fixtures stored in the repository, so it runs without contacting Opale.
+  outro: >-
+    It writes the report this page is built from to %{path}.
+    CI runs it with the Earth orientation data bundled in the iers gem, and a newer local copy can change the last digits of the topocentric and horizontal steps.
+  commit: Commit
+  ruby: Ruby
+  ephemeris: Ephemeris
+  unknown: unknown
+  not_loaded: not loaded
+footer:
+  credit: "Reference data: %{credit}. See the %{licence}."
+  licence: Licence Ouverte
+  built: Built by %{author} from the report attached to each release of Astronoby.
+bodies: {}
+checks: {}
+event_names:
+  greatest: Greatest eclipse
+  upperTransit: Transit

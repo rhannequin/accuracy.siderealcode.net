@@ -1,0 +1,150 @@
+name: Français
+path: /fr/
+decimal_separator: ","
+thousands_separator: "\u202F"
+not_available: n.d.
+date: "%{day} %{month} %{year}"
+first_day: 1er
+months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+title: Précision d'Astronoby
+description: L'écart entre Astronoby %{version} et Opale, le service d'éphémérides de l'Observatoire de Paris, étape par étape.
+intro: >-
+  %{astronoby} est une bibliothèque Ruby de calculs astronomiques.
+  Cette page la compare, une étape du calcul à la fois, avec %{opale}, le service d'éphémérides de l'%{observatory}.
+  Les deux lisent la même éphéméride, %{theory}, donc tout écart vient des modèles et du code.
+observatory: Observatoire de Paris
+observatory_url: https://www.observatoiredeparis.psl.eu/
+measured: "%{release}, mesurée le %{date}\u00A0:"
+verdict:
+  all_within: toutes les vérifications sont dans leur tolérance.
+  all_ran_within: toutes les vérifications lancées sont dans leur tolérance.
+  over_one: 1 vérification dépasse sa tolérance
+  over_other: "%{count} vérifications dépassent leur tolérance"
+  failed_one: 1 vérification n'a pas pu être lancée
+  failed_other: "%{count} vérifications n'ont pas pu être lancées"
+  joiner: " et "
+dirty: Ce rapport a été produit avec des modifications non commitées.
+partial: Ce rapport ne couvre pas toutes les vérifications, ces chiffres ne sont donc qu'une partie de la comparaison.
+positions:
+  heading: Positions
+  intro: >-
+    Pour chaque corps, l'angle entre la position calculée par Astronoby et celle donnée par Opale, aux mêmes instants.
+    Une milliseconde d'arc (mas) est la taille d'une pièce d'un euro vue à environ 4 800 km.
+    Les lignes qui mentionnent IAU 2006/2000A utilisent ce modèle de nutation plus précis, qu'Astronoby propose en option.
+  caption: Plus grand angle, en millisecondes d'arc
+  step: Étape
+  angle: Angle (mas)
+  distance: Distance (m)
+  excluded: "%{count} échantillons sont exclus de ces statistiques, pour un écart que %{docs} explique."
+  docs: la documentation
+phases:
+  heading: Phases
+  intro: L'angle de phase et la fraction éclairée du disque, vus du centre de la Terre.
+  phase_angle: Angle de phase (mas)
+  illuminated_fraction: Fraction éclairée
+events:
+  heading: Événements
+  intro: >-
+    Pour chaque événement donné par Opale, l'écart en temps avec l'événement du même type le plus proche trouvé par Astronoby.
+    Opale donne la plupart des événements à la seconde et certains au dixième de seconde, donc les écarts jusqu'à la moitié de cette précision viennent du seul arrondi.
+  event: Événement
+  count: Nombre
+  max: Max (s)
+  rms: RMS (s)
+  p99: P99 (s)
+  mean: Moyenne (s)
+  tolerance: Tolérance (s)
+  unmatched: Sans correspondance
+columns:
+  body: Corps
+  instants: Instants
+  max: Max
+  rms: RMS
+  p99: P99
+  tolerance: Tolérance
+source: Source
+source_of: "Source\u00A0: %{check}"
+provenance:
+  endpoint: Endpoint Opale
+  version: Version d'Opale
+  version_value: API %{api}, bibliothèque %{library}
+  retrieved: Date de récupération
+  fixture: Fixture
+  configuration: Configuration
+failed:
+  heading: Vérifications qui n'ont pas pu être lancées
+reproduce:
+  heading: Reproduire
+  intro: La comparaison lit des fixtures enregistrées dans le dépôt, elle tourne donc sans contacter Opale.
+  outro: >-
+    Elle écrit le rapport dont cette page est tirée dans %{path}.
+    La CI la lance avec les données d'orientation de la Terre fournies par la gem iers, et une copie locale plus récente peut changer les derniers chiffres des étapes topocentrique et horizontale.
+  commit: Commit
+  ruby: Ruby
+  ephemeris: Éphéméride
+  unknown: inconnu
+  not_loaded: non chargée
+footer:
+  credit: "Données de référence\u00A0: %{credit}. Voir la %{licence}."
+  licence: Licence Ouverte
+  built: Construite par %{author} à partir du rapport joint à chaque version d'Astronoby.
+bodies:
+  Sun: Soleil
+  Moon: Lune
+  Earth: Terre
+  Mercury: Mercure
+  Venus: Vénus
+  Mars: Mars
+  Jupiter: Jupiter
+  Saturn: Saturne
+  Uranus: Uranus
+  Neptune: Neptune
+checks:
+  geometric: Éphéméride et chaînage des segments
+  astrometric: Temps de lumière
+  apparent_gcrs: Déflexion et aberration
+  apparent: Précession et nutation
+  topocentric: Parallaxe et UTC
+  horizontal: Rotation de la Terre
+  apparent_iau2006a: Précession et nutation IAU 2006/2000A
+  topocentric_iau2006a: Parallaxe et UTC, nutation IAU 2006/2000A
+  horizontal_iau2006a: Rotation de la Terre, nutation IAU 2006/2000A
+  illumination: Angle de phase et fraction éclairée
+  seasons: Équinoxes et solstices
+  moon_phases: Phases de la Lune
+  greatest_elongations: Plus grandes élongations
+  oppositions: Oppositions
+  lunar_apsides: Périgées et apogées de la Lune
+  planetary_apsides: Périhélies et aphélies des planètes
+  lunar_eclipses: Contacts des éclipses de Lune
+  rise_transit_set: Lever, passage, coucher et crépuscules
+event_names:
+  VernalEquinox: Équinoxe de printemps
+  SummerSolstice: Solstice d'été
+  AutumnalEquinox: Équinoxe d'automne
+  WinterSolstice: Solstice d'hiver
+  NewMoon: Nouvelle lune
+  FirstQuarter: Premier quartier
+  FullMoon: Pleine lune
+  LastQuarter: Dernier quartier
+  EastMaximalElongation: Plus grande élongation est
+  WestMaximalElongation: Plus grande élongation ouest
+  Opposition: Opposition
+  MaximalDistance: Distance maximale
+  MinimalDistance: Distance minimale
+  P1: P1
+  U1: U1
+  U2: U2
+  greatest: Maximum de l'éclipse
+  U3: U3
+  U4: U4
+  P2: P2
+  rise: Lever
+  upperTransit: Passage au méridien
+  set: Coucher
+  civilDawn: Aube civile
+  civilDusk: Crépuscule civil
+  nauticalDawn: Aube nautique
+  nauticalDusk: Crépuscule nautique
+  astronomicalDawn: Aube astronomique
+  astronomicalDusk: Crépuscule astronomique

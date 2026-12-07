@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="<%= locale.code %>">
+  <head>
+    <meta charset="utf-8">
+    <title><%= t("title") %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= t("description", version: h(report.version)) %>">
+    <link rel="canonical" href="<%= url_for(locale) %>">
+<% Locale.all.each do |alternate| -%>
+    <link rel="alternate" hreflang="<%= alternate.code %>" href="<%= url_for(alternate) %>">
+<% end -%>
+    <link rel="icon" href="<%= asset("icon.svg") %>" type="image/svg+xml">
+    <link rel="icon" href="<%= asset("icon.png") %>" type="image/png">
+    <link rel="stylesheet" href="<%= asset("styles.css") %>">
+  </head>
+
+  <body>
+    <div class="page">
+      <nav class="languages">
+<% other_locales.each do |other| -%>
+        <a href="<%= href_for(other) %>" hreflang="<%= other.code %>" lang="<%= other.code %>"><%= h other.name %></a>
+<% end -%>
+      </nav>
+
+      <header class="intro">
+        <h1><%= t("title") %></h1>
+        <p>
+          <%= t("intro",
+            astronoby: link("Astronoby", REPOSITORY_URL),
+            opale: link("Opale", report.reference.fetch("url")),
+            observatory: link(locale.t("observatory"), locale.t("observatory_url")),
+            theory: h(report.reference.fetch("theory"))) %>
+        </p>
+        <p class="summary">
+          <%= t("measured", release: link("Astronoby #{report.version}", release_url), date: date(report.generated_at)) %>
+          <%= verdict %>
+        </p>
+<% if report.dirty? -%>
+        <p class="warning"><%= t("dirty") %></p>
+<% end -%>
+<% unless report.complete? -%>
+        <p class="warning"><%= t("partial") %></p>
+<% end -%>
+      </header>
+
+      <main>
+        <section>
+          <h2><%= t("positions.heading") %></h2>
+          <p><%= t("positions.intro") %></p>
+          <div class="scroll">
+            <table>
+              <caption><%= t("positions.caption") %></caption>
+              <thead>
+                <tr>
+                  <th scope="col"><%= t("positions.step") %></th>
+<% report.bodies.each do |body| -%>
+                  <th scope="col" class="number"><%= body_name(body) %></th>
+<% end -%>
+                </tr>
+              </thead>
+              <tbody>
+<% report.position_checks.each do |check| -%>
+                <tr>
+                  <th scope="row"><a href="#<%= h check.name %>"><%= check_name(check) %></a></th>
+<% report.bodies.each do |body| -%>
+<% result = check.result_for(body) -%>
+                  <td class="number <%= angle_status(result) if result %>"><%= result ? figure(result.dig("quantities", "angle", "max")) : "" %></td>
+<% end -%>
+                </tr>
+<% end -%>
+              </tbody>
+            </table>
+          </div>
+
+<% report.position_checks.each do |check| -%>
+          <details id="<%= h check.name %>">
+            <summary><%= check_name(check) %> <span class="muted">(<%= h check.name %>)</span></summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2"><%= t("columns.body") %></th>
+                    <th scope="col" rowspan="2" class="number"><%= t("columns.instants") %></th>
+                    <th scope="colgroup" colspan="4" class="number"><%= t("positions.angle") %></th>
+                    <th scope="colgroup" colspan="4" class="number"><%= t("positions.distance") %></th>
+                  </tr>
+                  <tr>
+<% 2.times do -%>
+                    <th scope="col" class="number"><%= t("columns.max") %></th>
+                    <th scope="col" class="number"><%= t("columns.rms") %></th>
+                    <th scope="col" class="number"><%= t("columns.p99") %></th>
+                    <th scope="col" class="number"><%= t("columns.tolerance") %></th>
+<% end -%>
+                  </tr>
+                </thead>
+                <tbody>
+<% check.results.each do |result| -%>
+                  <tr class="<%= status(result.fetch("within_tolerance")) %>">
+                    <th scope="row"><%= body_name(result.fetch("body")) %></th>
+                    <td class="number"><%= count(result.fetch("count")) %></td>
+<% %w[angle range].each do |name| -%>
+<% quantity = result.dig("quantities", name) -%>
+                    <td class="number"><%= figure(quantity["max"]) %></td>
+                    <td class="number"><%= figure(quantity["rms"]) %></td>
+                    <td class="number"><%= figure(quantity["p99"]) %></td>
+                    <td class="number"><%= tolerance(quantity["tolerance"]) %></td>
+<% end -%>
+                  </tr>
+<% end -%>
+                </tbody>
+              </table>
+            </div>
+<% excluded = check.results.sum { it.fetch("exclusions", []).size } -%>
+<% if excluded.positive? -%>
+            <p><%= t("positions.excluded", count: count(excluded), docs: link(locale.t("positions.docs"), docs_url)) %></p>
+<% end -%>
+<%= provenance(check) -%>
+          </details>
+<% end -%>
+        </section>
+
+<% report.illumination_checks.each do |check| -%>
+        <section id="<%= h check.name %>">
+          <h2><%= t("phases.heading") %></h2>
+          <p><%= t("phases.intro") %></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2"><%= t("columns.body") %></th>
+                  <th scope="col" rowspan="2" class="number"><%= t("columns.instants") %></th>
+                  <th scope="colgroup" colspan="2" class="number"><%= t("phases.phase_angle") %></th>
+                  <th scope="colgroup" colspan="2" class="number"><%= t("phases.illuminated_fraction") %></th>
+                </tr>
+                <tr>
+<% 2.times do -%>
+                  <th scope="col" class="number"><%= t("columns.max") %></th>
+                  <th scope="col" class="number"><%= t("columns.tolerance") %></th>
+<% end -%>
+                </tr>
+              </thead>
+              <tbody>
+<% check.results.each do |result| -%>
+                <tr class="<%= status(result.fetch("within_tolerance")) %>">
+                  <th scope="row"><%= body_name(result.fetch("body")) %></th>
+                  <td class="number"><%= count(result.fetch("count")) %></td>
+<% %w[phase_angle illuminated_fraction].each do |name| -%>
+<% quantity = result.dig("quantities", name) -%>
+                  <td class="number"><%= figure(quantity["max"]) %></td>
+                  <td class="number"><%= tolerance(quantity["tolerance"]) %></td>
+<% end -%>
+                </tr>
+<% end -%>
+              </tbody>
+            </table>
+          </div>
+          <details>
+            <summary><%= t("source") %></summary>
+<%= provenance(check) -%>
+          </details>
+        </section>
+<% end -%>
+
+        <section id="events">
+          <h2><%= t("events.heading") %></h2>
+          <p><%= t("events.intro") %></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><%= t("events.event") %></th>
+                  <th scope="col"><%= t("columns.body") %></th>
+                  <th scope="col" class="number"><%= t("events.count") %></th>
+                  <th scope="col" class="number"><%= t("events.max") %></th>
+                  <th scope="col" class="number"><%= t("events.rms") %></th>
+                  <th scope="col" class="number"><%= t("events.p99") %></th>
+                  <th scope="col" class="number"><%= t("events.mean") %></th>
+                  <th scope="col" class="number"><%= t("events.tolerance") %></th>
+                  <th scope="col" class="number"><%= t("events.unmatched") %></th>
+                </tr>
+              </thead>
+<% report.event_checks.each do |check| -%>
+              <tbody id="<%= h check.name %>">
+                <tr class="group">
+                  <th scope="rowgroup" colspan="9"><%= check_name(check) %> <span class="muted">(<%= h check.name %>)</span></th>
+                </tr>
+<% check.results.each do |result| -%>
+<% time = result.dig("quantities", "time") -%>
+                <tr class="<%= status(result.fetch("within_tolerance")) %>">
+                  <td><%= event_name(result.fetch("event")) %></td>
+                  <td><%= body_name(result.fetch("body")) %></td>
+                  <td class="number"><%= count(result.fetch("count")) %></td>
+                  <td class="number"><%= figure(time["max"]) %></td>
+                  <td class="number"><%= figure(time["rms"]) %></td>
+                  <td class="number"><%= figure(time["p99"]) %></td>
+                  <td class="number"><%= figure(time["mean"]) %></td>
+                  <td class="number"><%= tolerance(time["tolerance"]) %></td>
+                  <td class="number"><%= count(result.fetch("missing", []).size + result.fetch("extra", []).size) %></td>
+                </tr>
+<% end -%>
+              </tbody>
+<% end -%>
+            </table>
+          </div>
+<% report.event_checks.each do |check| -%>
+          <details>
+            <summary><%= t("source_of", check: check_name(check)) %></summary>
+<%= provenance(check) -%>
+          </details>
+<% end -%>
+        </section>
+
+<% if report.failed_checks.any? -%>
+        <section>
+          <h2><%= t("failed.heading") %></h2>
+          <ul class="list">
+<% report.failed_checks.each do |check| -%>
+            <li><%= check_name(check) %> (<%= h check.name %>): <code><%= h check.error %></code></li>
+<% end -%>
+          </ul>
+        </section>
+<% end -%>
+
+        <section>
+          <h2><%= t("reproduce.heading") %></h2>
+          <p><%= t("reproduce.intro") %></p>
+          <pre><code>git clone <%= REPOSITORY_URL %>.git
+cd astronoby
+git checkout <%= h tree %>
+bundle install
+bundle exec rake accuracy:compare</code></pre>
+          <p><%= t("reproduce.outro", path: "<code>tmp/accuracy/report.json</code>") %></p>
+          <dl class="facts">
+            <dt><%= t("reproduce.commit") %></dt>
+            <dd><% if report.commit %><a href="<%= commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
+            <dt><%= t("reproduce.ruby") %></dt>
+            <dd><%= h report.ruby %></dd>
+<% report.dependencies.each do |name, version| -%>
+            <dt><%= h name %></dt>
+            <dd><%= version ? h(version) : t("reproduce.not_loaded") %></dd>
+<% end -%>
+            <dt><%= t("reproduce.ephemeris") %></dt>
+            <dd><%= link(report.ephemeris.fetch("name"), source_url(report.ephemeris.fetch("path"))) %></dd>
+          </dl>
+        </section>
+      </main>
+
+      <footer>
+        <p><%= t("footer.credit", credit: h(report.reference.fetch("credit")), licence: link(locale.t("footer.licence"), LICENCE_URL)) %></p>
+        <p><%= t("footer.built", author: link("Rémy Hannequin", AUTHOR_URL)) %></p>
+      </footer>
+    </div>
+  </body>
+</html>

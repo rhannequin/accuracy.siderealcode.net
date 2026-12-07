@@ -1,0 +1,3604 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T11:50:34Z",
+  "complete": true,
+  "subject": {
+    "name": "astronoby",
+    "version": "0.12.0",
+    "commit": "069a840cfb1fbcbcfef4e1cc889d4054cf385146",
+    "dirty": true,
+    "ruby": "4.0.10",
+    "dependencies": {
+      "ephem": "0.6.0",
+      "iers": "0.4.0",
+      "horologium": "0.2.0"
+    }
+  },
+  "ephemeris": {
+    "name": "inpop19a",
+    "path": "spec/support/data/inpop19a.bsp"
+  },
+  "reference": {
+    "name": "Opale",
+    "url": "https://opale.imcce.fr/",
+    "theory": "INPOP19A",
+    "credit": "OPALE - Space Service of the Paris Observatory (https://opale.imcce.fr/), released under the Licence Ouverte 2.0"
+  },
+  "checks": [
+    {
+      "name": "geometric",
+      "description": "Ephemeris and chaining of segments",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/geometric.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:14:27Z"
+      },
+      "configuration": {
+        "places": "geometric",
+        "frame": "BCRF",
+        "timescale": "TT",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000996917,
+              "rms": 0.00000136256,
+              "p99": 0.00000423176,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.00000710133,
+              "rms": 0.00000286462,
+              "p99": 0.0000060536,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000171805,
+              "rms": 0.00000390706,
+              "p99": 0.0000135931,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.00181794,
+              "rms": 0.000256361,
+              "p99": 0.000983477,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Earth",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000170013,
+              "rms": 0.00000390542,
+              "p99": 0.0000133065,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000149012,
+              "rms": 0.0000386139,
+              "p99": 0.000119209,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000866912,
+              "rms": 0.0000166775,
+              "p99": 0.000056454,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.00376999,
+              "rms": 0.00066823,
+              "p99": 0.0025257499999999998,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000282177,
+              "rms": 0.00000633808,
+              "p99": 0.0000220684,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000223517,
+              "rms": 0.000028928,
+              "p99": 0.000104308,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000999519,
+              "rms": 0.00000210551,
+              "p99": 0.00000706422,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000983477,
+              "rms": 0.000151175,
+              "p99": 0.000596046,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000015392,
+              "rms": 0.000000332329,
+              "p99": 0.00000116652,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000238419,
+              "rms": 0.0000867857,
+              "p99": 0.000238419,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000667697,
+              "rms": 0.000000132345,
+              "p99": 0.000000440567,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000476837,
+              "rms": 0.000139021,
+              "p99": 0.000238419,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000192209,
+              "rms": 0.0000000471821,
+              "p99": 0.000000155132,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000953674,
+              "rms": 0.000256231,
+              "p99": 0.000476837,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000111998,
+              "rms": 0.0000000252612,
+              "p99": 0.0000000881572,
+              "tolerance": 0.01
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000953674,
+              "rms": 0.000330362,
+              "p99": 0.000953674,
+              "tolerance": 0.01
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "astrometric",
+      "description": "Light time",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/astrometric.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:14:51Z"
+      },
+      "configuration": {
+        "places": "astrometric",
+        "frame": "GCRF",
+        "timescale": "TT",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000169908,
+              "rms": 0.00000390674,
+              "p99": 0.0000133176,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000149012,
+              "rms": 0.0000361795,
+              "p99": 0.000119209,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00957257,
+              "rms": 0.00152943,
+              "p99": 0.00541074,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0183894,
+              "rms": 0.00274722,
+              "p99": 0.0103459,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000441816,
+              "rms": 0.00000632103,
+              "p99": 0.0000209534,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0196695,
+              "rms": 0.00351025,
+              "p99": 0.0145137,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000483601,
+              "rms": 0.00000630938,
+              "p99": 0.0000265402,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.015229,
+              "rms": 0.00278705,
+              "p99": 0.00965595,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000640673,
+              "rms": 0.00000384746,
+              "p99": 0.0000125015,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0136197,
+              "rms": 0.00239709,
+              "p99": 0.010252,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000334219,
+              "rms": 0.000000647247,
+              "p99": 0.00000227638,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0114441,
+              "rms": 0.00198383,
+              "p99": 0.0077486,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000208849,
+              "rms": 0.000000325633,
+              "p99": 0.00000134041,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0109673,
+              "rms": 0.00196372,
+              "p99": 0.00762939,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000792244,
+              "rms": 0.00000015179,
+              "p99": 0.000000578155,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0128746,
+              "rms": 0.00205476,
+              "p99": 0.00810623,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000612995,
+              "rms": 0.00000010424,
+              "p99": 0.000000388065,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0104904,
+              "rms": 0.00190914,
+              "p99": 0.00762939,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "apparent_gcrs",
+      "description": "Deflection and aberration",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/apparent_gcrs.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:15:15Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "GCRF",
+        "timescale": "TT",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000169991,
+              "rms": 0.00000390977,
+              "p99": 0.0000133341,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000208616,
+              "rms": 0.0000537785,
+              "p99": 0.000149012,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0109663,
+              "rms": 0.00403367,
+              "p99": 0.00702163,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0183868,
+              "rms": 0.00274702,
+              "p99": 0.0103412,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0101957,
+              "rms": 0.000360528,
+              "p99": 0.0000211876,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0196993,
+              "rms": 0.00350948,
+              "p99": 0.0144541,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000483623,
+              "rms": 0.00000630936,
+              "p99": 0.0000265414,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0152588,
+              "rms": 0.00278915,
+              "p99": 0.00968575,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.0000640861,
+              "rms": 0.00000384773,
+              "p99": 0.000012479,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0135899,
+              "rms": 0.00239549,
+              "p99": 0.0101626,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000337559,
+              "rms": 0.000000649585,
+              "p99": 0.00000228837,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0116825,
+              "rms": 0.00200601,
+              "p99": 0.0077486,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.00000209293,
+              "rms": 0.000000326761,
+              "p99": 0.00000130186,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0107288,
+              "rms": 0.00197875,
+              "p99": 0.00715256,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000796109,
+              "rms": 0.000000158722,
+              "p99": 0.000000590809,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0133514,
+              "rms": 0.00217295,
+              "p99": 0.00762939,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.000000613581,
+              "rms": 0.000000108133,
+              "p99": 0.000000398814,
+              "tolerance": 0.02
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0104904,
+              "rms": 0.00227762,
+              "p99": 0.00858307,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "apparent",
+      "description": "Precession and nutation",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/apparent.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:15:40Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "TrueOfDate",
+        "timescale": "TT",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.04933,
+              "rms": 2.05185,
+              "p99": 5.92715,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000178814,
+              "rms": 0.0000492866,
+              "p99": 0.000149012,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.04926,
+              "rms": 2.03689,
+              "p99": 5.87619,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0183827,
+              "rms": 0.00274708,
+              "p99": 0.0103443,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.96843,
+              "rms": 2.05033,
+              "p99": 5.91428,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0196099,
+              "rms": 0.0035107,
+              "p99": 0.0145137,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.99893,
+              "rms": 2.04656,
+              "p99": 5.92398,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0151694,
+              "rms": 0.00278757,
+              "p99": 0.00965595,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.03605,
+              "rms": 2.04609,
+              "p99": 5.87648,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0136793,
+              "rms": 0.00239538,
+              "p99": 0.0101924,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.06968,
+              "rms": 2.04633,
+              "p99": 5.88157,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0116825,
+              "rms": 0.00200837,
+              "p99": 0.00786781,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.05727,
+              "rms": 2.04209,
+              "p99": 5.8803,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0107288,
+              "rms": 0.00195598,
+              "p99": 0.00715256,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.03079,
+              "rms": 2.04801,
+              "p99": 5.86611,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0128746,
+              "rms": 0.00213947,
+              "p99": 0.00810623,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 7.02448,
+              "rms": 2.04995,
+              "p99": 5.87431,
+              "tolerance": 8
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0104904,
+              "rms": 0.00214152,
+              "p99": 0.00858307,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "topocentric",
+      "description": "Parallax and UTC",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/topocentric.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:17:41Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "TrueOfDate",
+        "timescale": "UTC",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41993,
+              "rms": 0.627908,
+              "p99": 1.73754,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.3915,
+              "rms": 5.64617,
+              "p99": 12.7528,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 9.613,
+              "rms": 4.06496,
+              "p99": 7.73306,
+              "tolerance": 10
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.2092,
+              "rms": 5.64257,
+              "p99": 13.2303,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41834,
+              "rms": 0.628582,
+              "p99": 1.7311,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.1901,
+              "rms": 5.67975,
+              "p99": 13.0482,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 286.327
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 285.413
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 285.969
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 284.891
+            }
+          ]
+        },
+        {
+          "body": "Venus",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41785,
+              "rms": 0.626568,
+              "p99": 1.73369,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.4502,
+              "rms": 5.67158,
+              "p99": 13.0593,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.42397,
+              "rms": 0.628385,
+              "p99": 1.74204,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0369,
+              "rms": 5.62601,
+              "p99": 13.5764,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41032,
+              "rms": 0.637493,
+              "p99": 1.73628,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.745,
+              "rms": 5.68629,
+              "p99": 12.8657,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41226,
+              "rms": 0.622926,
+              "p99": 1.74404,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.3527,
+              "rms": 5.84753,
+              "p99": 13.5944,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41454,
+              "rms": 0.626162,
+              "p99": 1.73024,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.9826,
+              "rms": 5.83533,
+              "p99": 13.0382,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 1063.81
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 1052.76
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 1061.41
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 1047.23
+            }
+          ]
+        },
+        {
+          "body": "Neptune",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 2.41182,
+              "rms": 0.622707,
+              "p99": 1.73091,
+              "tolerance": 3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0189,
+              "rms": 5.816,
+              "p99": 13.5078,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "horizontal",
+      "description": "Earth rotation",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/horizontal.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:19:44Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "LocalCelestiodeticENU",
+        "timescale": "UTC",
+        "nutation_model": "iau2000b"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.772347,
+              "rms": 0.235579,
+              "p99": 0.659654,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.3915,
+              "rms": 5.64617,
+              "p99": 12.7529,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 9.34733,
+              "rms": 4.02734,
+              "p99": 7.66855,
+              "tolerance": 10
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.2092,
+              "rms": 5.64257,
+              "p99": 13.2303,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.7502220000000001,
+              "rms": 0.227456,
+              "p99": 0.607501,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.19,
+              "rms": 5.67975,
+              "p99": 13.0481,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 286.115
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 285.2
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 285.757
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 284.678
+            }
+          ]
+        },
+        {
+          "body": "Venus",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.839573,
+              "rms": 0.224919,
+              "p99": 0.687106,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.4502,
+              "rms": 5.67158,
+              "p99": 13.0594,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.749043,
+              "rms": 0.228447,
+              "p99": 0.628702,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0369,
+              "rms": 5.62602,
+              "p99": 13.5764,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.837347,
+              "rms": 0.237517,
+              "p99": 0.707,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.7449,
+              "rms": 5.6863,
+              "p99": 12.8658,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.85549,
+              "rms": 0.204365,
+              "p99": 0.582456,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.3524,
+              "rms": 5.84753,
+              "p99": 13.5944,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.663162,
+              "rms": 0.227915,
+              "p99": 0.608807,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.9826,
+              "rms": 5.83533,
+              "p99": 13.0372,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 1064.0
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 1052.95
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 1061.6
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 1047.42
+            }
+          ]
+        },
+        {
+          "body": "Neptune",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.848568,
+              "rms": 0.195043,
+              "p99": 0.520893,
+              "tolerance": 1
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0189,
+              "rms": 5.81601,
+              "p99": 13.504,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "apparent_iau2006a",
+      "description": "Precession and IAU 2006/2000A nutation",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/apparent.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:15:40Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "TrueOfDate",
+        "timescale": "TT",
+        "nutation_model": "iau2006a"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.46082,
+              "rms": 1.90729,
+              "p99": 5.94,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.000208616,
+              "rms": 0.0000495001,
+              "p99": 0.000149012,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.3885,
+              "rms": 1.89909,
+              "p99": 5.93942,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0183826,
+              "rms": 0.00274708,
+              "p99": 0.0103444,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.46099,
+              "rms": 1.90593,
+              "p99": 5.93532,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0196099,
+              "rms": 0.0035114,
+              "p99": 0.0145137,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.46136,
+              "rms": 1.90382,
+              "p99": 5.94012,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0151694,
+              "rms": 0.00278773,
+              "p99": 0.00962615,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.46126,
+              "rms": 1.90478,
+              "p99": 5.94015,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0136495,
+              "rms": 0.00239496,
+              "p99": 0.0101924,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.44659,
+              "rms": 1.90481,
+              "p99": 5.93999,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0116825,
+              "rms": 0.00200408,
+              "p99": 0.00786781,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.45451,
+              "rms": 1.90442,
+              "p99": 5.93982,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0109673,
+              "rms": 0.00196554,
+              "p99": 0.00715256,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.44054,
+              "rms": 1.90384,
+              "p99": 5.92376,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0119209,
+              "rms": 0.00214398,
+              "p99": 0.00810623,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 6.45082,
+              "rms": 1.90667,
+              "p99": 5.93438,
+              "tolerance": 6.6
+            },
+            "range": {
+              "unit": "m",
+              "max": 0.0114441,
+              "rms": 0.0021616,
+              "p99": 0.00858307,
+              "tolerance": 0.03
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "topocentric_iau2006a",
+      "description": "Parallax and UTC, IAU 2006/2000A nutation",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/topocentric.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:17:41Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "TrueOfDate",
+        "timescale": "UTC",
+        "nutation_model": "iau2006a"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.640282,
+              "rms": 0.459528,
+              "p99": 0.630304,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.3904,
+              "rms": 5.64628,
+              "p99": 12.7527,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 9.38014,
+              "rms": 4.03948,
+              "p99": 7.74548,
+              "tolerance": 10
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.2031,
+              "rms": 5.64234,
+              "p99": 13.2258,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.649842,
+              "rms": 0.460594,
+              "p99": 0.63569,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.1872,
+              "rms": 5.6799,
+              "p99": 13.0494,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 286.166
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 285.251
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 285.808
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 284.729
+            }
+          ]
+        },
+        {
+          "body": "Venus",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.637117,
+              "rms": 0.457466,
+              "p99": 0.624699,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.4508,
+              "rms": 5.67153,
+              "p99": 13.0607,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.6228,
+              "rms": 0.459928,
+              "p99": 0.617211,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0273,
+              "rms": 5.62586,
+              "p99": 13.5787,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.627563,
+              "rms": 0.464293,
+              "p99": 0.62496,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.7409,
+              "rms": 5.68599,
+              "p99": 12.8627,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.610626,
+              "rms": 0.460229,
+              "p99": 0.609,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.3498,
+              "rms": 5.8477,
+              "p99": 13.5934,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.606645,
+              "rms": 0.450235,
+              "p99": 0.605639,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.9798,
+              "rms": 5.83506,
+              "p99": 13.0453,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 1063.77
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 1052.72
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 1061.38
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 1047.2
+            }
+          ]
+        },
+        {
+          "body": "Neptune",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.610774,
+              "rms": 0.457595,
+              "p99": 0.609491,
+              "tolerance": 0.7
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0103,
+              "rms": 5.81598,
+              "p99": 13.4993,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "horizontal_iau2006a",
+      "description": "Earth rotation, IAU 2006/2000A nutation",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/horizontal.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-27T10:19:44Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "LocalCelestiodeticENU",
+        "timescale": "UTC",
+        "nutation_model": "iau2006a"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.233475,
+              "rms": 0.119715,
+              "p99": 0.215987,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.3905,
+              "rms": 5.64628,
+              "p99": 12.7528,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Moon",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 9.2953,
+              "rms": 4.02354,
+              "p99": 7.60539,
+              "tolerance": 10
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.2031,
+              "rms": 5.64234,
+              "p99": 13.2258,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mercury",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.240432,
+              "rms": 0.116699,
+              "p99": 0.209366,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.1872,
+              "rms": 5.67991,
+              "p99": 13.0494,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 286.15
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 285.235
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 285.792
+            },
+            {
+              "date": "2002-11-14T01:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 284.712
+            }
+          ]
+        },
+        {
+          "body": "Venus",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.242899,
+              "rms": 0.119747,
+              "p99": 0.207541,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.4509,
+              "rms": 5.67153,
+              "p99": 13.0608,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Mars",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.255781,
+              "rms": 0.119551,
+              "p99": 0.203738,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0272,
+              "rms": 5.62586,
+              "p99": 13.5787,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Jupiter",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.250153,
+              "rms": 0.115248,
+              "p99": 0.227992,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.7409,
+              "rms": 5.686,
+              "p99": 12.8629,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Saturn",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.204317,
+              "rms": 0.1176,
+              "p99": 0.195118,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.3496,
+              "rms": 5.84769,
+              "p99": 13.5932,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        },
+        {
+          "body": "Uranus",
+          "count": 1376,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.209433,
+              "rms": 0.151486,
+              "p99": 0.201218,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 15.9802,
+              "rms": 5.83507,
+              "p99": 13.0448,
+              "tolerance": 20
+            }
+          },
+          "exclusions": [
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 0.0,
+                "longitude": 0.0,
+                "elevation": 0.0
+              },
+              "angle_mas": 1064.03
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 48.8566,
+                "longitude": 2.3522,
+                "elevation": 35.0
+              },
+              "angle_mas": 1052.99
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": -33.8688,
+                "longitude": 151.2093,
+                "elevation": 58.0
+              },
+              "angle_mas": 1061.64
+            },
+            {
+              "date": "2026-05-22T13:12:00.000000",
+              "observer": {
+                "latitude": 78.2232,
+                "longitude": 15.6267,
+                "elevation": 10.0
+              },
+              "angle_mas": 1047.46
+            }
+          ]
+        },
+        {
+          "body": "Neptune",
+          "count": 1380,
+          "within_tolerance": true,
+          "quantities": {
+            "angle": {
+              "unit": "mas",
+              "max": 0.162479,
+              "rms": 0.110504,
+              "p99": 0.156659,
+              "tolerance": 0.3
+            },
+            "range": {
+              "unit": "m",
+              "max": 16.0093,
+              "rms": 5.81599,
+              "p99": 13.4983,
+              "tolerance": 20
+            }
+          },
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "illumination",
+      "description": "Phase angle and illuminated fraction",
+      "reference": {
+        "endpoint": "/v1/positions",
+        "fixture": "accuracy/fixtures/illumination.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T22:35:59Z"
+      },
+      "configuration": {
+        "places": "apparent",
+        "frame": "GCRF",
+        "timescale": "TT"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Moon",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.0110812,
+              "rms": 0.00402992,
+              "p99": 0.00690197,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000499575,
+              "rms": 0.000296157,
+              "p99": 0.000494709,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Mercury",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.0103291,
+              "rms": 0.000702351,
+              "p99": 0.00114239,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000499487,
+              "rms": 0.000288622,
+              "p99": 0.000493453,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Venus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.000947696,
+              "rms": 0.000484653,
+              "p99": 0.000870932,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000499947,
+              "rms": 0.000278845,
+              "p99": 0.000494316,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Mars",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.00089781,
+              "rms": 0.000437896,
+              "p99": 0.000782785,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000499046,
+              "rms": 0.000292738,
+              "p99": 0.000493499,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Jupiter",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.000319092,
+              "rms": 0.000127755,
+              "p99": 0.000299962,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000499321,
+              "rms": 0.000279312,
+              "p99": 0.000493127,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Saturn",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.00199101,
+              "rms": 0.0012271,
+              "p99": 0.00196118,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.00049963,
+              "rms": 0.00028292,
+              "p99": 0.000495315,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Uranus",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.00390731,
+              "rms": 0.00195951,
+              "p99": 0.0034743,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.00049899,
+              "rms": 0.000305444,
+              "p99": 0.000493448,
+              "tolerance": 0.00051
+            }
+          }
+        },
+        {
+          "body": "Neptune",
+          "count": 800,
+          "within_tolerance": true,
+          "quantities": {
+            "phase_angle": {
+              "unit": "mas",
+              "max": 0.00558027,
+              "rms": 0.00338337,
+              "p99": 0.00533089,
+              "tolerance": 0.02
+            },
+            "illuminated_fraction": {
+              "unit": "1",
+              "max": 0.000289789,
+              "rms": 0.000145184,
+              "p99": 0.000288222,
+              "tolerance": 0.00051
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "seasons",
+      "description": "Equinoxes and solstices",
+      "reference": {
+        "endpoint": "/v1/phenomena/equinoxessolstices",
+        "fixture": "accuracy/fixtures/seasons.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T20:29:27Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "event": "VernalEquinox",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.632499,
+              "rms": 0.29536,
+              "p99": 0.596173,
+              "mean": 0.0624242,
+              "tolerance": 0.75
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "SummerSolstice",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.548631,
+              "rms": 0.278676,
+              "p99": 0.530373,
+              "mean": 0.0128822,
+              "tolerance": 0.75
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "AutumnalEquinox",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.517616,
+              "rms": 0.289455,
+              "p99": 0.516216,
+              "mean": 0.0641736,
+              "tolerance": 0.75
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "WinterSolstice",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.598207,
+              "rms": 0.305933,
+              "p99": 0.533552,
+              "mean": 0.0316263,
+              "tolerance": 0.75
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "moon_phases",
+      "description": "Moon phases",
+      "reference": {
+        "endpoint": "/v1/phenomena/moonphases",
+        "fixture": "accuracy/fixtures/moon_phases.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T21:09:51Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Moon",
+          "event": "NewMoon",
+          "count": 1571,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.84887,
+              "rms": 0.489244,
+              "p99": 1.42094,
+              "mean": -0.0155936,
+              "tolerance": 2.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "FirstQuarter",
+          "count": 1571,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.89278,
+              "rms": 0.510711,
+              "p99": 1.55057,
+              "mean": -0.0062419,
+              "tolerance": 2.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "FullMoon",
+          "count": 1571,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.91819,
+              "rms": 0.472002,
+              "p99": 1.3764,
+              "mean": -0.0223294,
+              "tolerance": 2.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "LastQuarter",
+          "count": 1570,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 2.11331,
+              "rms": 0.506528,
+              "p99": 1.54111,
+              "mean": -0.00671875,
+              "tolerance": 2.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "greatest_elongations",
+      "description": "Greatest elongations",
+      "reference": {
+        "endpoint": "/v1/phenomena/elongations",
+        "fixture": "accuracy/fixtures/greatest_elongations.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T20:29:40Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Mercury",
+          "event": "EastMaximalElongation",
+          "count": 400,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.321296,
+              "rms": 0.131534,
+              "p99": 0.271956,
+              "mean": -0.106815,
+              "tolerance": 0.4
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Mercury",
+          "event": "WestMaximalElongation",
+          "count": 400,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.284909,
+              "rms": 0.122211,
+              "p99": 0.256204,
+              "mean": 0.0941192,
+              "tolerance": 0.4
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Venus",
+          "event": "EastMaximalElongation",
+          "count": 79,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.241805,
+              "rms": 0.100082,
+              "p99": 0.238258,
+              "mean": -0.0670435,
+              "tolerance": 0.4
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Venus",
+          "event": "WestMaximalElongation",
+          "count": 79,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.203445,
+              "rms": 0.0773961,
+              "p99": 0.180362,
+              "mean": 0.0252399,
+              "tolerance": 0.4
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "oppositions",
+      "description": "Oppositions",
+      "reference": {
+        "endpoint": "/v1/phenomena/oppositions",
+        "fixture": "accuracy/fixtures/oppositions.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T20:30:11Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Mars",
+          "event": "Opposition",
+          "count": 60,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.11282,
+              "rms": 0.0523886,
+              "p99": 0.111068,
+              "mean": 0.0266782,
+              "tolerance": 0.15
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Jupiter",
+          "event": "Opposition",
+          "count": 116,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0671585,
+              "rms": 0.0331136,
+              "p99": 0.0656049,
+              "mean": 0.0116941,
+              "tolerance": 0.15
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Saturn",
+          "event": "Opposition",
+          "count": 122,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0881978,
+              "rms": 0.036600100000000003,
+              "p99": 0.0854898,
+              "mean": 0.0174527,
+              "tolerance": 0.15
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Uranus",
+          "event": "Opposition",
+          "count": 126,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.059639,
+              "rms": 0.0308105,
+              "p99": 0.0563324,
+              "mean": 0.00819775,
+              "tolerance": 0.15
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Neptune",
+          "event": "Opposition",
+          "count": 126,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0664996,
+              "rms": 0.0307612,
+              "p99": 0.0644328,
+              "mean": 0.00440338,
+              "tolerance": 0.15
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "lunar_apsides",
+      "description": "Perigees and apogees of the Moon",
+      "reference": {
+        "endpoint": "/v1/phenomena/distances",
+        "fixture": "accuracy/fixtures/lunar_apsides.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T20:30:19Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Moon",
+          "event": "MaximalDistance",
+          "count": 1683,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0753124,
+              "rms": 0.0308734,
+              "p99": 0.06086,
+              "mean": -0.00165011,
+              "tolerance": 0.1
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "MinimalDistance",
+          "count": 1683,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0663564,
+              "rms": 0.0301123,
+              "p99": 0.0578034,
+              "mean": -0.00166557,
+              "tolerance": 0.1
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "planetary_apsides",
+      "description": "Perihelia and aphelia of the planets",
+      "reference": {
+        "endpoint": "/v1/phenomena/distances",
+        "fixture": "accuracy/fixtures/planetary_apsides.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-12-02T14:36:02Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Earth",
+          "event": "MaximalDistance",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.595827,
+              "rms": 0.247493,
+              "p99": 0.581638,
+              "mean": -0.103913,
+              "tolerance": 0.8
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Earth",
+          "event": "MinimalDistance",
+          "count": 127,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.635438,
+              "rms": 0.216379,
+              "p99": 0.603143,
+              "mean": -0.111836,
+              "tolerance": 0.8
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Mercury",
+          "event": "MaximalDistance",
+          "count": 528,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.087264,
+              "rms": 0.0333127,
+              "p99": 0.0745845,
+              "mean": -0.00449443,
+              "tolerance": 0.1
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Mercury",
+          "event": "MinimalDistance",
+          "count": 527,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.0725641,
+              "rms": 0.0306508,
+              "p99": 0.0657172,
+              "mean": -0.0000218179,
+              "tolerance": 0.1
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Venus",
+          "event": "MaximalDistance",
+          "count": 207,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.654499,
+              "rms": 0.217517,
+              "p99": 0.546798,
+              "mean": -0.0999594,
+              "tolerance": 0.8
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Venus",
+          "event": "MinimalDistance",
+          "count": 206,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.567837,
+              "rms": 0.235067,
+              "p99": 0.523899,
+              "mean": -0.128127,
+              "tolerance": 0.8
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Mars",
+          "event": "MaximalDistance",
+          "count": 67,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.741917,
+              "rms": 0.224882,
+              "p99": 0.518001,
+              "mean": -0.110049,
+              "tolerance": 0.9
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Mars",
+          "event": "MinimalDistance",
+          "count": 68,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.460357,
+              "rms": 0.160283,
+              "p99": 0.424328,
+              "mean": -0.0701508,
+              "tolerance": 0.9
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Jupiter",
+          "event": "MaximalDistance",
+          "count": 10,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 3.23493,
+              "rms": 1.7886,
+              "p99": 3.23493,
+              "mean": -1.24283,
+              "tolerance": 4
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Jupiter",
+          "event": "MinimalDistance",
+          "count": 11,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 2.76544,
+              "rms": 1.79398,
+              "p99": 2.76544,
+              "mean": -1.41572,
+              "tolerance": 4
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Saturn",
+          "event": "MaximalDistance",
+          "count": 4,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 6.65126,
+              "rms": 4.91015,
+              "p99": 6.65126,
+              "mean": -0.88143,
+              "tolerance": 9
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Saturn",
+          "event": "MinimalDistance",
+          "count": 5,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 7.72123,
+              "rms": 6.23027,
+              "p99": 7.72123,
+              "mean": -5.79955,
+              "tolerance": 9
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Uranus",
+          "event": "MaximalDistance",
+          "count": 2,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 4.45967,
+              "rms": 3.35954,
+              "p99": 4.45967,
+              "mean": 3.04903,
+              "tolerance": 23
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Uranus",
+          "event": "MinimalDistance",
+          "count": 1,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 18.9215,
+              "rms": 18.9215,
+              "p99": 18.9215,
+              "mean": -18.9215,
+              "tolerance": 23
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Neptune",
+          "event": "MaximalDistance",
+          "count": 1,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 23.2332,
+              "rms": 23.2332,
+              "p99": 23.2332,
+              "mean": 23.2332,
+              "tolerance": 28
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Neptune",
+          "event": "MinimalDistance",
+          "count": 2,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 12.0003,
+              "rms": 8.58803,
+              "p99": 12.0003,
+              "mean": 5.06473,
+              "tolerance": 28
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "lunar_eclipses",
+      "description": "Contacts of lunar eclipses",
+      "reference": {
+        "endpoint": "/v1/phenomena/eclipses",
+        "fixture": "accuracy/fixtures/lunar_eclipses.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T20:32:26Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Moon",
+          "event": "P1",
+          "count": 290,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.819888,
+              "rms": 0.301633,
+              "p99": 0.568299,
+              "mean": 0.0223633,
+              "tolerance": 1
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "U1",
+          "count": 181,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.01919,
+              "rms": 0.347306,
+              "p99": 0.678274,
+              "mean": -0.108336,
+              "tolerance": 1.25
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "U2",
+          "count": 109,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.9299,
+              "rms": 0.298473,
+              "p99": 0.611888,
+              "mean": 0.016442,
+              "tolerance": 1.25
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "greatest",
+          "count": 290,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.749872,
+              "rms": 0.301983,
+              "p99": 0.682084,
+              "mean": -0.0516666,
+              "tolerance": 1
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "U3",
+          "count": 109,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.26946,
+              "rms": 0.369916,
+              "p99": 1.0833,
+              "mean": -0.038987,
+              "tolerance": 1.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "U4",
+          "count": 181,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 1.21403,
+              "rms": 0.365814,
+              "p99": 1.09378,
+              "mean": 0.127491,
+              "tolerance": 1.5
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "P2",
+          "count": 290,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.852898,
+              "rms": 0.318486,
+              "p99": 0.629008,
+              "mean": 0.0922973,
+              "tolerance": 1
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "name": "rise_transit_set",
+      "description": "Rise, transit, set and twilights",
+      "reference": {
+        "endpoint": "/v1/phenomena/rts",
+        "fixture": "accuracy/fixtures/rise_transit_set.csv",
+        "api_version": "2026.11.09",
+        "library_version": "2026.10.3",
+        "retrieved_at": "2026-11-30T21:01:17Z"
+      },
+      "configuration": {
+        "timescale": "UTC"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "Sun",
+          "event": "rise",
+          "count": 399,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.551923,
+              "rms": 0.287474,
+              "p99": 0.495551,
+              "mean": -0.00102273,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "upperTransit",
+          "count": 480,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.499962,
+              "rms": 0.296895,
+              "p99": 0.497436,
+              "mean": 0.000450172,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "set",
+          "count": 400,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.572119,
+              "rms": 0.292071,
+              "p99": 0.492877,
+              "mean": 0.00147019,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "civilDawn",
+          "count": 404,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.572081,
+              "rms": 0.288905,
+              "p99": 0.498297,
+              "mean": -0.00432422,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "civilDusk",
+          "count": 403,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.538068,
+              "rms": 0.286023,
+              "p99": 0.497779,
+              "mean": -0.00224627,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "nauticalDawn",
+          "count": 419,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.549913,
+              "rms": 0.284479,
+              "p99": 0.496707,
+              "mean": -0.0105205,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "nauticalDusk",
+          "count": 419,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.540194,
+              "rms": 0.281604,
+              "p99": 0.495659,
+              "mean": -0.0232123,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "astronomicalDawn",
+          "count": 405,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.497487,
+              "rms": 0.297363,
+              "p99": 0.495123,
+              "mean": -0.0179278,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Sun",
+          "event": "astronomicalDusk",
+          "count": 404,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.52412,
+              "rms": 0.283084,
+              "p99": 0.49695,
+              "mean": -0.0101481,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "rise",
+          "count": 392,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.521184,
+              "rms": 0.279119,
+              "p99": 0.493236,
+              "mean": 0.0246833,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "upperTransit",
+          "count": 460,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.499014,
+              "rms": 0.286576,
+              "p99": 0.486367,
+              "mean": -0.0111925,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        },
+        {
+          "body": "Moon",
+          "event": "set",
+          "count": 389,
+          "within_tolerance": true,
+          "quantities": {
+            "time": {
+              "unit": "s",
+              "max": 0.568464,
+              "rms": 0.287361,
+              "p99": 0.497672,
+              "mean": -0.00221236,
+              "tolerance": 0.7
+            }
+          },
+          "missing": [],
+          "extra": []
+        }
+      ]
+    }
+  ]
+}
