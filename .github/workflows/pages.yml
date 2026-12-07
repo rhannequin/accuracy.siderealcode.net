@@ -28,10 +28,10 @@ jobs:
           bundler-cache: true
       - name: Test
         run: bundle exec rake
-      - name: Build from the test report
+      - name: Build from the test reports
         run: bundle exec rake build
         env:
-          REPORT: test/fixtures/report.json
+          REPORT: test/fixtures/report.json,test/fixtures/ephem.json,test/fixtures/iers.json,test/fixtures/horologium.json
       - name: Validate HTML
         run: npx --yes html-validate "_site/**/*.html"
       - name: Build from the release reports
@@ -39,7 +39,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Validate HTML of the release reports
-        if: ${{ hashFiles('_site/index.html') != '' }}
+        if: ${{ hashFiles('_site/**/index.html') != '' }}
         run: npx --yes html-validate "_site/**/*.html"
 
   deploy:

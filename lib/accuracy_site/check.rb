@@ -42,20 +42,58 @@ module AccuracySite
       end
     end
 
-    def largest
-      results.filter_map { it.dig("quantities", headline, "max") }.max
+    def quantity_names
+      results.flat_map { it.fetch("quantities").keys }.uniq
     end
 
-    def unit
-      results.first&.dig("quantities", headline, "unit")
+    def quantities(name)
+      results.filter_map { it.dig("quantities", name) }
     end
 
-    def headline_within_tolerance?
+    def largest(name = headline)
+      largest_of(name, "max")
+    end
+
+    def largest_of(name, statistic)
+      quantities(name).filter_map { it[statistic] }.max
+    end
+
+    def unit(name = headline)
+      quantities(name).first&.[]("unit")
+    end
+
+    def tolerances(name)
+      quantities(name).map { it["tolerance"] }.uniq
+    end
+
+    def rms_tolerances(name)
+      quantities(name).map { it["rms_tolerance"] }.uniq
+    end
+
+    def rms_tolerances?
+      quantity_names.any? { rms_tolerances(it).compact.any? }
+    end
+
+    def per_component?
+      results.any? { it.fetch("quantities").values.any? { it["per_component"] } }
+    end
+
+    def bodies?
+      results.any? { it.key?("body") }
+    end
+
+    def quantity_within_tolerance?(name = headline)
       results.all? do |result|
-        quantity = result.dig("quantities", headline)
+        quantity = result.dig("quantities", name)
         unmatched = result.fetch("missing", []) + result.fetch("extra", [])
-        unmatched.empty? && (quantity["max"].nil? || quantity["max"] <= quantity["tolerance"])
+        unmatched.empty? && (quantity.nil? || Check.within?(quantity))
       end
+    end
+
+    def self.within?(quantity)
+      max, rms = quantity.values_at("max", "rms")
+      (max.nil? || max <= quantity["tolerance"]) &&
+        (quantity["rms_tolerance"].nil? || rms.nil? || rms <= quantity["rms_tolerance"])
     end
 
     private

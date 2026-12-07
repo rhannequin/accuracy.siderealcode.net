@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T10:00:56Z",
+  "complete": true,
+  "subject": {
+    "name": "iers",
+    "version": "0.4.0",
+    "commit": "4c31c458e45c48f3a3690526bee9d8d6d5500afe",
+    "dirty": true,
+    "ruby": "4.0.1",
+    "dependencies": {}
+  },
+  "checks": [
+    {
+      "name": "c04_interpolation_linear",
+      "description": "Linear interpolation of the C04 series sampled at 0h UTC, against the same series sampled at 12h UTC",
+      "reference": {
+        "fixture": "test/fixtures/references/c04_interpolation.json",
+        "source": {
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          },
+          "c04_12h": {
+            "file": "eopc04.12h.1984-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 12h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.12h.1984-now",
+            "last_modified": "2026-11-26"
+          },
+          "iers": "0.3.1",
+          "leap_seconds": "data/Leap_Second.dat"
+        }
+      },
+      "configuration": {
+        "interpolation": "linear",
+        "lagrange_order": null
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 325,
+              "max": 45.85,
+              "rms": 19.0227,
+              "p99": 42.9,
+              "tolerance": 50,
+              "rms_tolerance": 20
+            },
+            "x": {
+              "unit": "µas",
+              "count": 244,
+              "max": 167.0,
+              "rms": 51.6148,
+              "p99": 145.5,
+              "tolerance": 200,
+              "rms_tolerance": 60
+            },
+            "y": {
+              "unit": "µas",
+              "count": 244,
+              "max": 144.5,
+              "rms": 42.9354,
+              "p99": 118.0,
+              "tolerance": 200,
+              "rms_tolerance": 60
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "c04_interpolation_lagrange_4",
+      "description": "Lagrange interpolation with 4 points of the C04 series sampled at 0h UTC, against the same series sampled at 12h UTC",
+      "reference": {
+        "fixture": "test/fixtures/references/c04_interpolation.json",
+        "source": {
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          },
+          "c04_12h": {
+            "file": "eopc04.12h.1984-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 12h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.12h.1984-now",
+            "last_modified": "2026-11-26"
+          },
+          "iers": "0.3.1",
+          "leap_seconds": "data/Leap_Second.dat"
+        }
+      },
+      "configuration": {
+        "interpolation": "lagrange",
+        "lagrange_order": 4
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 325,
+              "max": 53.2125,
+              "rms": 5.4401,
+              "p99": 20.2687,
+              "tolerance": 60,
+              "rms_tolerance": 6
+            },
+            "x": {
+              "unit": "µas",
+              "count": 244,
+              "max": 101.938,
+              "rms": 30.2957,
+              "p99": 80.4375,
+              "tolerance": 120,
+              "rms_tolerance": 35
+            },
+            "y": {
+              "unit": "µas",
+              "count": 244,
+              "max": 98.1875,
+              "rms": 29.1494,
+              "p99": 85.5,
+              "tolerance": 120,
+              "rms_tolerance": 35
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "c04_interpolation_lagrange_6",
+      "description": "Lagrange interpolation with 6 points of the C04 series sampled at 0h UTC, against the same series sampled at 12h UTC",
+      "reference": {
+        "fixture": "test/fixtures/references/c04_interpolation.json",
+        "source": {
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          },
+          "c04_12h": {
+            "file": "eopc04.12h.1984-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 12h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.12h.1984-now",
+            "last_modified": "2026-11-26"
+          },
+          "iers": "0.3.1",
+          "leap_seconds": "data/Leap_Second.dat"
+        }
+      },
+      "configuration": {
+        "interpolation": "lagrange",
+        "lagrange_order": 6
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 325,
+              "max": 90.2004,
+              "rms": 6.55201,
+              "p99": 20.3555,
+              "tolerance": 100,
+              "rms_tolerance": 7
+            },
+            "x": {
+              "unit": "µas",
+              "count": 244,
+              "max": 85.3555,
+              "rms": 26.7106,
+              "p99": 83.5195,
+              "tolerance": 100,
+              "rms_tolerance": 30
+            },
+            "y": {
+              "unit": "µas",
+              "count": 244,
+              "max": 89.0352,
+              "rms": 26.2885,
+              "p99": 73.8008,
+              "tolerance": 100,
+              "rms_tolerance": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "c04_interpolation_lagrange_8",
+      "description": "Lagrange interpolation with 8 points of the C04 series sampled at 0h UTC, against the same series sampled at 12h UTC",
+      "reference": {
+        "fixture": "test/fixtures/references/c04_interpolation.json",
+        "source": {
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          },
+          "c04_12h": {
+            "file": "eopc04.12h.1984-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 12h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.12h.1984-now",
+            "last_modified": "2026-11-26"
+          },
+          "iers": "0.3.1",
+          "leap_seconds": "data/Leap_Second.dat"
+        }
+      },
+      "configuration": {
+        "interpolation": "lagrange",
+        "lagrange_order": 8
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 325,
+              "max": 109.997,
+              "rms": 7.3832,
+              "p99": 18.4872,
+              "tolerance": 120,
+              "rms_tolerance": 8
+            },
+            "x": {
+              "unit": "µas",
+              "count": 244,
+              "max": 85.5996,
+              "rms": 25.1804,
+              "p99": 78.2891,
+              "tolerance": 100,
+              "rms_tolerance": 30
+            },
+            "y": {
+              "unit": "µas",
+              "count": 244,
+              "max": 83.3687,
+              "rms": 24.9562,
+              "p99": 70.4292,
+              "tolerance": 100,
+              "rms_tolerance": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "interp_f_lagint",
+      "description": "4-point Lagrange interpolation against LAGINT in the IERS routine interp.f",
+      "reference": {
+        "fixture": "test/fixtures/references/interp_f.json",
+        "source": {
+          "interp_f": {
+            "url": "https://hpiers.obspm.fr/iers/models/interp.f",
+            "last_modified": "2022-06-14",
+            "compiler": "16.2.0"
+          },
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          }
+        }
+      },
+      "configuration": {
+        "interpolation": "lagrange",
+        "lagrange_order": 4
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "x": {
+              "unit": "µas",
+              "count": 400,
+              "max": 5.55112e-11,
+              "rms": 1.3207e-11,
+              "p99": 5.55112e-11,
+              "tolerance": 0.000001,
+              "rms_tolerance": 0.000001
+            },
+            "y": {
+              "unit": "µas",
+              "count": 400,
+              "max": 2.22045e-10,
+              "rms": 4.28586e-11,
+              "p99": 1.11022e-10,
+              "tolerance": 0.000001,
+              "rms_tolerance": 0.000001
+            },
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 400,
+              "max": 0.0000000108802,
+              "rms": 0.00000000325614,
+              "p99": 0.00000000871525,
+              "tolerance": 0.000001,
+              "rms_tolerance": 0.000001
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "interp_f_sub_daily",
+      "description": "4-point Lagrange interpolation against the IERS routine interp.f with its ocean tide and libration terms, which the gem leaves out",
+      "reference": {
+        "fixture": "test/fixtures/references/interp_f.json",
+        "source": {
+          "interp_f": {
+            "url": "https://hpiers.obspm.fr/iers/models/interp.f",
+            "last_modified": "2022-06-14",
+            "compiler": "16.2.0"
+          },
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "title": "EOP (IERS) 20 C04 TIME SERIES consistent with ITRF 2020 - sampled at 0h UTC",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          }
+        }
+      },
+      "configuration": {
+        "interpolation": "lagrange",
+        "lagrange_order": 4
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "x": {
+              "unit": "µas",
+              "count": 400,
+              "max": 854.827,
+              "rms": 321.502,
+              "p99": 761.573,
+              "tolerance": 900,
+              "rms_tolerance": 350
+            },
+            "y": {
+              "unit": "µas",
+              "count": 400,
+              "max": 689.39,
+              "rms": 240.897,
+              "p99": 626.75,
+              "tolerance": 750,
+              "rms_tolerance": 270
+            },
+            "ut1_utc": {
+              "unit": "µs",
+              "count": 400,
+              "max": 81.798,
+              "rms": 26.5905,
+              "p99": 69.5407,
+              "tolerance": 90,
+              "rms_tolerance": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "erfa_rotation",
+      "description": "Earth Rotation Angle, GMST, the polar motion matrix and the terrestrial rotation matrix against ERFA's era00, gmst06, pom00 and c2tcio, given the same UT1 and pole",
+      "reference": {
+        "fixture": "test/fixtures/references/erfa_rotation.json",
+        "source": {
+          "pyerfa": "2.0.1.5",
+          "erfa": "2.0.1",
+          "sofa": "20231011",
+          "numpy": "1.26.4",
+          "c04_0h": {
+            "file": "eopc04.1962-now",
+            "url": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
+            "last_modified": "2026-11-26"
+          },
+          "method": "era00(2400000.5, mjd + ut1_utc / 86400); gmst06(ut1, taitt(utctai(2400000.5, mjd))); pom00(x, y, sp00(tt)); c2tcio(identity, era, pom)"
+        }
+      },
+      "configuration": {},
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "era": {
+              "unit": "µas",
+              "count": 215,
+              "max": 7.93778,
+              "rms": 2.72793,
+              "p99": 6.00328,
+              "tolerance": 10,
+              "rms_tolerance": 4
+            },
+            "gmst": {
+              "unit": "µas",
+              "count": 215,
+              "max": 7.93778,
+              "rms": 2.72793,
+              "p99": 6.00328,
+              "tolerance": 10,
+              "rms_tolerance": 4
+            },
+            "polar_motion_matrix": {
+              "unit": "µas",
+              "count": 215,
+              "max": 0.00000103039,
+              "rms": 0.000000912718,
+              "p99": 0.00000103039,
+              "tolerance": 0.0001,
+              "rms_tolerance": 0.0001
+            },
+            "terrestrial_rotation": {
+              "unit": "µas",
+              "count": 215,
+              "max": 7.87368,
+              "rms": 2.47962,
+              "p99": 5.71236,
+              "tolerance": 10,
+              "rms_tolerance": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cdt_era",
+      "description": "Earth Rotation Angle at 0h UT1 for every day of 2026 against the Connaissance des temps",
+      "reference": {
+        "fixture": "test/fixtures/references/cdt_era.json",
+        "source": {
+          "title": "Connaissance des temps 2026",
+          "url": "https://www.imcce.fr/content/medias/publications/publications-institutionnelles/CDT_2026_ebook.pdf",
+          "last_modified": "2025-11-28",
+          "pages": "printed pages 10 to 13 (PDF pages 38 to 41)",
+          "extraction": "pdftotext -raw 26.10.0"
+        }
+      },
+      "configuration": {},
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "era": {
+              "unit": "µas",
+              "count": 368,
+              "max": 7.91077,
+              "rms": 3.656,
+              "p99": 7.5982,
+              "tolerance": 15,
+              "rms_tolerance": 8
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

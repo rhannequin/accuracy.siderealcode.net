@@ -3,7 +3,7 @@
 require_relative "test_helper"
 
 class TestLocale < Minitest::Test
-  NAMES = %w[bodies checks event_names].freeze
+  NAMES = %w[bodies checks event_names quantities].freeze
   FRENCH_ONLY = %w[first_day].freeze
 
   def test_every_locale_has_the_same_sentences
@@ -24,6 +24,20 @@ class TestLocale < Minitest::Test
     assert_empty report.checks.map(&:name) - strings.fetch("checks").keys
     assert_empty events.uniq - strings.fetch("event_names").keys
     assert_empty bodies.uniq - strings.fetch("bodies").keys
+  end
+
+  def test_names_every_check_body_and_quantity_of_the_other_libraries_in_french
+    strings = YAML.load_file(File.join(AccuracySite::Locale::DIRECTORY, "fr.yml"))
+
+    FIXTURE_LIBRARY_REPORTS.each_value do |path|
+      report = AccuracySite::Report.load(path)
+      bodies = report.checks.flat_map { |check| check.results.filter_map { it["body"] } }
+      quantities = report.checks.flat_map(&:quantity_names)
+
+      assert_empty report.checks.map(&:name) - strings.fetch("checks").keys
+      assert_empty bodies.uniq - strings.fetch("bodies").keys
+      assert_empty quantities.uniq - strings.fetch("quantities").keys
+    end
   end
 
   def test_writes_numbers_the_french_way

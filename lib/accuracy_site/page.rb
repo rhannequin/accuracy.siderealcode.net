@@ -4,23 +4,31 @@ module AccuracySite
   class Page
     include ERB::Util
 
-    TEMPLATE = File.join(ROOT, "templates", "index.html.erb")
-    PROVENANCE = File.join(ROOT, "templates", "_provenance.html.erb")
+    TEMPLATES = File.join(ROOT, "templates")
+    LAYOUT = File.join(TEMPLATES, "layout.html.erb")
+    PROVENANCE = File.join(TEMPLATES, "_provenance.html.erb")
+    SOURCE = File.join(TEMPLATES, "_source.html.erb")
     URL = "https://accuracy.siderealcode.net"
-    REPOSITORY_URL = "https://github.com/rhannequin/astronoby"
     LICENCE_URL = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     AUTHOR_URL = "https://rhannequ.in/"
 
-    attr_reader :history, :report, :locale
+    attr_reader :history, :report, :locale, :library, :libraries
 
-    def initialize(history, locale: Locale.new("en"))
+    def initialize(history, locale: Locale.new("en"), libraries: [history.library])
       @history = history
       @report = history.latest
+      @library = history.library
       @locale = locale
+      @libraries = libraries
     end
 
     def render
-      template(TEMPLATE).result(binding)
+      @content = template(File.join(TEMPLATES, body_template)).result(binding)
+      template(LAYOUT).result(binding)
+    end
+
+    def page_path
+      library.path(locale)
     end
 
     private
@@ -29,8 +37,16 @@ module AccuracySite
       ERB.new(File.read(path), trim_mode: "-")
     end
 
+    def body_template
+      library.astronoby? ? "astronoby.html.erb" : "library.html.erb"
+    end
+
     def provenance(check)
       template(PROVENANCE).result(binding)
+    end
+
+    def source(value)
+      template(SOURCE).result(binding)
     end
 
     def t(key, **values)
@@ -42,15 +58,20 @@ module AccuracySite
     end
 
     def url_for(other)
-      "#{URL}#{other.path}"
+      "#{URL}#{library.path(other)}"
     end
 
     def asset(path)
-      "#{locale.root}#{path}"
+      "../" * (page_path.count("/") - 1) + path
     end
 
     def href_for(other)
-      asset(other.path.delete_prefix("/"))
+      asset(library.path(other).delete_prefix("/"))
+    end
+
+    def library_href(other)
+      href = asset(other.path(locale).delete_prefix("/"))
+      href.empty? ? "./" : href
     end
 
     def other_locales
@@ -86,15 +107,36 @@ module AccuracySite
     end
 
     def source_url(path)
-      "#{REPOSITORY_URL}/blob/#{tree}/#{path}"
+      return "#{library.url}/tree/#{tree}/#{File.dirname(path)}" if path.include?("*")
+
+      "#{library.url}/blob/#{tree}/#{path}"
     end
 
     def commit_url
-      "#{REPOSITORY_URL}/commit/#{report.commit}"
+      "#{library.url}/commit/#{report.commit}"
     end
 
     def release_url(version = report.version)
-      "#{REPOSITORY_URL}/releases/tag/v#{version}"
+      "#{library.url}/releases/tag/v#{version}"
+    end
+
+    def of_library
+      h(locale.t("libraries.#{library.name}.of"))
+    end
+
+    def quantity_name(name)
+      h(locale.quantity(name))
+    end
+
+    def tolerances(values)
+      return t("library.varies") if values.size > 1
+      return "" if values.first.nil?
+
+      tolerance(values.first)
+    end
+
+    def url?(value)
+      value.is_a?(String) && value.match?(%r{\Ahttps?://})
     end
 
     def history_cell(cell)
@@ -102,6 +144,13 @@ module AccuracySite
       return t("history.failed") if cell.failed
 
       figure(cell.value)
+    end
+
+    def history_label(row)
+      label = check_name(row.check)
+      return label if library.astronoby? || row.quantity.nil?
+
+      "#{label}, #{quantity_name(row.quantity)}"
     end
 
     def detailed?(check)
@@ -144,7 +193,8 @@ module AccuracySite
     end
 
     def configuration(check)
-      check.configuration.map { |key, value| "#{key}=#{value}" }.join(", ")
+      check.configuration.reject { |_key, value| value.nil? }
+        .map { |key, value| "#{key}=#{value}" }.join(", ")
     end
   end
 end

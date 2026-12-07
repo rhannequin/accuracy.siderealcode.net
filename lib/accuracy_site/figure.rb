@@ -22,6 +22,8 @@ module AccuracySite
     end
 
     def self.exact(value, decimal_separator: ".", thousands_separator: ",")
+      return "0" if value.zero?
+
       mantissa, exponent = value.to_s.split("e")
       return decimal(mantissa, decimal_separator, thousands_separator) unless exponent
 

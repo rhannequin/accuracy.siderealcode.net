@@ -39,6 +39,7 @@ class TestFigure < Minitest::Test
 
   def test_writes_exact_values_as_given
     assert_equal "0.01", AccuracySite::Figure.exact(0.01)
+    assert_equal "0", AccuracySite::Figure.exact(0.0)
     assert_equal "5×10⁻⁵", AccuracySite::Figure.exact(0.00005)
     assert_equal "5.1×10⁻⁵", AccuracySite::Figure.exact(0.000051)
   end

@@ -81,4 +81,42 @@ class TestPage < Minitest::Test
     assert_includes html, "Observatoire de Paris"
     assert_includes html, %(href="../" hreflang="en")
   end
+
+  def test_renders_the_page_of_another_library
+    report = AccuracySite::Report.load(FIXTURE_LIBRARY_REPORTS.fetch("ephem"))
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
+
+    assert_includes html, "<h1>Accuracy of Ephem</h1>"
+    assert_includes html, "Mercury barycentre"
+    assert_includes html, "cd ruby-ephem"
+    assert_includes html, "bundle exec rake validate_accuracy:all"
+    assert_includes html, "https://github.com/rhannequin/ruby-ephem/tree/#{report.commit}/lib/ephem/tasks/data"
+    refute_includes html, "Opale"
+    refute_includes html, "RMS tolerance"
+  end
+
+  def test_renders_the_sources_of_another_library_in_french
+    report = AccuracySite::Report.load(FIXTURE_LIBRARY_REPORTS.fetch("iers"))
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report]), locale: AccuracySite::Locale.new("fr")).render
+
+    assert_includes html, "Précision d&#39;iers"
+    assert_includes html, "Interpolation linéaire de C04"
+    assert_includes html, "Tolérance RMS"
+    assert_includes html, %(<a href="https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now">)
+    assert_includes html, "<code>interpolation=linear</code>"
+    refute_includes html, report.checks.first.description
+  end
+
+  def test_lists_arrays_of_reference_data
+    data = JSON.parse(File.read(FIXTURE_LIBRARY_REPORTS.fetch("iers")))
+    data["checks"].first["reference"]["source"] = {"files" => ["a.csv", "b.csv"]}
+    report = AccuracySite::Report.new(data)
+
+    html = AccuracySite::Page.new(AccuracySite::History.new([report])).render
+
+    assert_includes html, "<li>a.csv</li>"
+    refute_includes html, "[&quot;a.csv&quot;"
+  end
 end

@@ -6,8 +6,7 @@ not_available: n.d.
 date: "%{day} %{month} %{year}"
 first_day: 1er
 months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
-title: Précision d'Astronoby
-description: L'écart entre Astronoby %{version} et Opale, le service d'éphémérides de l'Observatoire de Paris, étape par étape.
+title: Précision %{of}
 intro: >-
   %{astronoby} est une bibliothèque Ruby de calculs astronomiques.
   Cette page la compare, une étape du calcul à la fois, avec %{opale}, le service d'éphémérides de l'%{observatory}.
@@ -93,6 +92,50 @@ reproduce:
   ephemeris: Éphéméride
   unknown: inconnu
   not_loaded: non chargée
+navigation:
+  libraries: Bibliothèques
+  languages: Langues
+libraries:
+  astronoby:
+    of: "d'Astronoby"
+    description: L'écart entre Astronoby %{version} et Opale, le service d'éphémérides de l'Observatoire de Paris, étape par étape.
+  ephem:
+    of: "d'Ephem"
+    description: L'écart entre Ephem %{version}, jplephem et le fichier testpo d'INPOP.
+    intro: >-
+      %{library} est une bibliothèque Ruby qui lit les éphémérides planétaires au format SPICE SPK, comme la série DE du JPL et INPOP de l'Observatoire de Paris.
+      Cette page compare ses positions et ses vitesses avec jplephem, la bibliothèque Python de Brandon Rhodes, pour quatre éphémérides DE, et avec le fichier testpo publié avec INPOP21a.
+  iers:
+    of: "d'iers"
+    description: L'écart entre iers %{version} et les séries de l'IERS, interp.f, ERFA et la Connaissance des temps.
+    intro: >-
+      %{library} est une bibliothèque Ruby qui lit les paramètres d'orientation de la Terre de l'IERS, UT1 − UTC et le mouvement du pôle, et en déduit la rotation de la Terre.
+      Cette page compare son interpolation avec la série C04 et la routine interp.f de l'IERS, et ses angles et matrices de rotation avec ERFA et la Connaissance des temps.
+  horologium:
+    of: "d'Horologium"
+    description: L'écart entre Horologium %{version}, astropy et l'éphéméride de temps d'INPOP21a.
+    intro: >-
+      %{library} est une bibliothèque Ruby qui convertit les dates d'une échelle de temps à l'autre : UTC, TAI, TT, TDB, TCG, TCB, GPS et UT1.
+      Cette page compare ses conversions avec astropy, et son modèle de TDB − TT avec l'éphéméride de temps d'INPOP21a.
+library:
+  heading: Vérifications
+  intro: >-
+    Chaque vérification compare la bibliothèque à une référence sur de nombreux cas.
+    Pour chaque grandeur, le tableau donne le plus grand écart, sa moyenne quadratique et son 99e centile, et les tolérances imposées par les tests.
+    Une ligne rouge dépasse l'une d'elles.
+  per_component: Les positions et les vitesses sont comparées composante par composante, x, y et z, comme leurs tolérances.
+  quantity: Grandeur
+  cases: Cas
+  rms_tolerance: Tolérance RMS
+  varies: variable
+  reference: Référence
+  source: Données de référence
+  history: >-
+    Le plus grand écart de chaque grandeur de chaque vérification dans chaque version %{of}, depuis la première version qui a publié un rapport.
+    Une case rouge signale que cet écart, ou sa moyenne quadratique, dépasse sa tolérance.
+  reproduce: La comparaison lit des valeurs de référence enregistrées dans le dépôt, donc une fois les gems installées, elle n'a besoin ni du réseau ni du logiciel de référence.
+  report: Elle écrit le rapport dont cette page est tirée dans %{path}.
+  built: Construite par %{author} à partir du rapport joint à chaque version %{of}.
 footer:
   credit: "Données de référence\u00A0: %{credit}. Voir la %{licence}."
   licence: Licence Ouverte
@@ -108,6 +151,19 @@ bodies:
   Saturn: Saturne
   Uranus: Uranus
   Neptune: Neptune
+  sun: Soleil
+  mercury_barycenter: Barycentre de Mercure
+  venus_barycenter: Barycentre de Vénus
+  earth_moon_barycenter: "Barycentre Terre-Lune"
+  earth: Terre
+  moon: Lune
+  mars_barycenter: Barycentre de Mars
+  jupiter_barycenter: Barycentre de Jupiter
+  saturn_barycenter: Barycentre de Saturne
+  uranus_barycenter: "Barycentre d'Uranus"
+  neptune_barycenter: Barycentre de Neptune
+  pluto_barycenter: Barycentre de Pluton
+  solar_system_barycenter: Barycentre du Système solaire
 checks:
   geometric: Éphéméride et chaînage des segments
   astrometric: Temps de lumière
@@ -127,6 +183,25 @@ checks:
   planetary_apsides: Périhélies et aphélies des planètes
   lunar_eclipses: Contacts des éclipses de Lune
   rise_transit_set: Lever, passage, coucher et crépuscules
+  jplephem_de405: DE405 comparée à jplephem
+  jplephem_de421: DE421 comparée à jplephem
+  jplephem_de430t: DE430t comparée à jplephem
+  jplephem_de440s: DE440s comparée à jplephem
+  testpo_inpop21a: INPOP21a comparée à son fichier testpo
+  c04_interpolation_linear: Interpolation linéaire de C04
+  c04_interpolation_lagrange_4: Interpolation de Lagrange de C04 à 4 points
+  c04_interpolation_lagrange_6: Interpolation de Lagrange de C04 à 6 points
+  c04_interpolation_lagrange_8: Interpolation de Lagrange de C04 à 8 points
+  interp_f_lagint: Interpolation comparée à interp.f
+  interp_f_sub_daily: interp.f avec ses termes infrajournaliers
+  erfa_rotation: Rotation de la Terre comparée à ERFA
+  cdt_era: Angle de rotation de la Terre comparé à la Connaissance des temps
+  scale_conversions_standard: Échelles de temps, précision standard
+  scale_conversions_exact: Échelles de temps, précision exacte
+  utc_conversions: UTC vers TAI
+  ut1_conversions_standard: TAI vers UT1, précision standard
+  ut1_conversions_exact: TAI vers UT1, précision exacte
+  barycentric_model: Modèle de TDB − TT comparé à INPOP21a
 event_names:
   VernalEquinox: Équinoxe de printemps
   SummerSolstice: Solstice d'été
@@ -157,3 +232,22 @@ event_names:
   nauticalDusk: Crépuscule nautique
   astronomicalDawn: Aube astronomique
   astronomicalDusk: Crépuscule astronomique
+quantities:
+  position: Position
+  velocity: Vitesse
+  ut1_utc: UT1 − UTC
+  x: Pôle x
+  y: Pôle y
+  era: Angle de rotation de la Terre
+  gmst: GMST
+  polar_motion_matrix: Matrice du mouvement du pôle
+  terrestrial_rotation: Matrice de rotation terrestre
+  tt: TT
+  tdb: TDB
+  tcg: TCG
+  tcb: TCB
+  gps: GPS
+  tai: TAI
+  ut1: UT1
+  tdb_minus_tt_1900_2100: TDB − TT, de 1900 à 2100
+  tdb_minus_tt_2000_2050: TDB − TT, de 2000 à 2050

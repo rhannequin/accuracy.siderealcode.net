@@ -13,6 +13,7 @@ end
 
 require_relative "accuracy_site/figure"
 require_relative "accuracy_site/locale"
+require_relative "accuracy_site/library"
 require_relative "accuracy_site/check"
 require_relative "accuracy_site/report"
 require_relative "accuracy_site/history"

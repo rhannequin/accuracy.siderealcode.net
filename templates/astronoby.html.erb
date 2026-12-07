@@ -1,32 +1,8 @@
-<!DOCTYPE html>
-<html lang="<%= locale.code %>">
-  <head>
-    <meta charset="utf-8">
-    <title><%= t("title") %></title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<%= t("description", version: h(report.version)) %>">
-    <link rel="canonical" href="<%= url_for(locale) %>">
-<% Locale.all.each do |alternate| -%>
-    <link rel="alternate" hreflang="<%= alternate.code %>" href="<%= url_for(alternate) %>">
-<% end -%>
-    <link rel="icon" href="<%= asset("icon.svg") %>" type="image/svg+xml">
-    <link rel="icon" href="<%= asset("icon.png") %>" type="image/png">
-    <link rel="stylesheet" href="<%= asset("styles.css") %>">
-  </head>
-
-  <body>
-    <div class="page">
-      <nav class="languages">
-<% other_locales.each do |other| -%>
-        <a href="<%= href_for(other) %>" hreflang="<%= other.code %>" lang="<%= other.code %>"><%= h other.name %></a>
-<% end -%>
-      </nav>
-
       <header class="intro">
-        <h1><%= t("title") %></h1>
+        <h1><%= t("title", of: of_library) %></h1>
         <p>
           <%= t("intro",
-            astronoby: link("Astronoby", REPOSITORY_URL),
+            astronoby: link("Astronoby", library.url),
             opale: link("Opale", report.reference.fetch("url")),
             observatory: link(locale.t("observatory"), locale.t("observatory_url")),
             theory: h(report.reference.fetch("theory"))) %>
@@ -225,12 +201,12 @@
                 </tr>
               </thead>
               <tbody>
-<% history.checks.each do |check| -%>
+<% history.rows.each do |row| -%>
                 <tr>
-                  <th scope="row"><% if detailed?(check) %><a href="#<%= h check.name %>"><%= check_name(check) %></a><% else %><%= check_name(check) %><% end %></th>
-                  <td><%= h check.unit %></td>
+                  <th scope="row"><% if detailed?(row.check) %><a href="#<%= h row.check.name %>"><%= history_label(row) %></a><% else %><%= history_label(row) %><% end %></th>
+                  <td><%= h row.unit %></td>
 <% history.reports.each do |past| -%>
-<% cell = history.cell(check, past) -%>
+<% cell = history.cell(row, past) -%>
                   <td class="number <%= status(cell.within_tolerance) if cell %>"><%= history_cell(cell) %></td>
 <% end -%>
                 </tr>
@@ -254,11 +230,11 @@
         <section>
           <h2><%= t("reproduce.heading") %></h2>
           <p><%= t("reproduce.intro") %></p>
-          <pre><code>git clone <%= REPOSITORY_URL %>.git
-cd astronoby
+          <pre><code>git clone <%= library.url %>.git
+cd <%= h library.clone_directory %>
 git checkout <%= h tree %>
 bundle install
-bundle exec rake accuracy:compare</code></pre>
+<%= h library.command %></code></pre>
           <p><%= t("reproduce.outro", path: "<code>tmp/accuracy/report.json</code>") %></p>
           <dl class="facts">
             <dt><%= t("reproduce.commit") %></dt>
@@ -279,6 +255,3 @@ bundle exec rake accuracy:compare</code></pre>
         <p><%= t("footer.credit", credit: h(report.reference.fetch("credit")), licence: link(locale.t("footer.licence"), LICENCE_URL)) %></p>
         <p><%= t("footer.built", author: link("Rémy Hannequin", AUTHOR_URL)) %></p>
       </footer>
-    </div>
-  </body>
-</html>

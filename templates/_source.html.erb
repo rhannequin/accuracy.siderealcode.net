@@ -1,0 +1,18 @@
+<% if value.is_a?(Hash) -%>
+<dl class="facts">
+<% value.each do |key, item| -%>
+<dt><code><%= h key %></code></dt>
+<dd><%= source(item) %></dd>
+<% end -%>
+</dl>
+<% elsif value.is_a?(Array) -%>
+<ul class="list">
+<% value.each do |item| -%>
+<li><%= source(item) %></li>
+<% end -%>
+</ul>
+<% elsif url?(value) -%>
+<a href="<%= h value %>"><%= h value %></a>
+<% else -%>
+<%= h value -%>
+<% end -%>

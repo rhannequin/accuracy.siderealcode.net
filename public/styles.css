@@ -222,10 +222,28 @@ footer p + p {
   margin-top: var(--space-2);
 }
 
-.languages {
+.navigation {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--space-4);
   font-size: 0.9375rem;
   margin-bottom: var(--space-4);
+}
+
+.libraries,
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.languages {
+  margin-left: auto;
+}
+
+.libraries a[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
 }

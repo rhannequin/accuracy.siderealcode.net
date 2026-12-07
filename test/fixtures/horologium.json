@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T10:09:58Z",
+  "complete": true,
+  "subject": {
+    "name": "horologium",
+    "version": "0.2.0",
+    "commit": "bbeb26af7e3350078dfd1de7c309b6aa9c104b8b",
+    "dirty": true,
+    "ruby": "4.0.5",
+    "dependencies": {
+      "iers": "0.3.1"
+    }
+  },
+  "checks": [
+    {
+      "name": "scale_conversions_standard",
+      "description": "TAI converted to TT, TDB, TCG, TCB and GPS at standard precision, against astropy",
+      "reference": {
+        "fixture": "test/fixtures/scale_conversions.json",
+        "source": {
+          "astropy": "7.2.0",
+          "pyerfa": "2.0.1.5",
+          "method": "astropy.time.Time(jd1, jd2, format='jd', scale='tai'); TT, TDB, TCG and TCB read as .tt/.tdb/.tcg/.tcb jd1/jd2. No observer location is set, so TDB is geocentric, matching Horologium::Data::BarycentricModel. GPS has no scale of its own in astropy, since it is a defining 19 SI second offset from TAI, so it is taken as Time - TimeDelta(19, format='sec'), which keeps astropy's two-part arithmetic rather than restating the offset."
+        }
+      },
+      "configuration": {
+        "precision": "standard"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "tt": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.00000457584,
+              "rms": 0.00000224926,
+              "p99": 0.00000457584,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tdb": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.00474142,
+              "rms": 0.00121554,
+              "p99": 0.00374029,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tcg": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.00442448,
+              "rms": 0.00104747,
+              "p99": 0.0040136,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tcb": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.0109626,
+              "rms": 0.002236,
+              "p99": 0.00824232,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "gps": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.000000769858,
+              "rms": 0.000000152846,
+              "p99": 0.000000769858,
+              "tolerance": 1,
+              "rms_tolerance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "scale_conversions_exact",
+      "description": "TAI converted to TT, TDB, TCG, TCB and GPS at exact precision, against astropy",
+      "reference": {
+        "fixture": "test/fixtures/scale_conversions.json",
+        "source": {
+          "astropy": "7.2.0",
+          "pyerfa": "2.0.1.5",
+          "method": "astropy.time.Time(jd1, jd2, format='jd', scale='tai'); TT, TDB, TCG and TCB read as .tt/.tdb/.tcg/.tcb jd1/jd2. No observer location is set, so TDB is geocentric, matching Horologium::Data::BarycentricModel. GPS has no scale of its own in astropy, since it is a defining 19 SI second offset from TAI, so it is taken as Time - TimeDelta(19, format='sec'), which keeps astropy's two-part arithmetic rather than restating the offset."
+        }
+      },
+      "configuration": {
+        "precision": "exact"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "tt": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.000187242,
+              "rms": 0.000147215,
+              "p99": 0.000187242,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tdb": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.00492866,
+              "rms": 0.00122713,
+              "p99": 0.00392753,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tcg": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.00423718,
+              "rms": 0.00105185,
+              "p99": 0.00420095,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "tcb": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.0111498,
+              "rms": 0.00227759,
+              "p99": 0.00842957,
+              "tolerance": 1,
+              "rms_tolerance": null
+            },
+            "gps": {
+              "unit": "ns",
+              "count": 91,
+              "max": 0.000227374,
+              "rms": 0.000179334,
+              "p99": 0.000227374,
+              "tolerance": 1,
+              "rms_tolerance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "utc_conversions",
+      "description": "UTC calendar times converted to TAI, leap seconds included, against astropy",
+      "reference": {
+        "fixture": "test/fixtures/utc_conversions.json",
+        "source": {
+          "astropy": "7.2.0",
+          "pyerfa": "2.0.1.5",
+          "method": "astropy.time.Time(iso, format='isot', scale='utc').tai, read as .jd1 and .jd2. Leap second days are found where erfa.dat steps."
+        }
+      },
+      "configuration": {
+        "precision": "exact"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "tai": {
+              "unit": "ns",
+              "count": 131,
+              "max": 0.0204636,
+              "rms": 0.00730728,
+              "p99": 0.0195257,
+              "tolerance": 1,
+              "rms_tolerance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ut1_conversions_standard",
+      "description": "TAI converted to UT1 at standard precision with the delta T of each case, against astropy",
+      "reference": {
+        "fixture": "test/fixtures/ut1_conversions.json",
+        "source": {
+          "astropy": "7.2.0",
+          "pyerfa": "2.0.1.5",
+          "iers": "0.3.0",
+          "method": "astropy.time.Time(jd1, jd2, format='jd', scale='tai') with delta_ut1_utc set to IERS::UT1.at(mjd:).ut1_utc read at the UTC date Horologium indexes delta T by, UT1 read as .ut1.jd1/.ut1.jd2. Each delta_t is (TAI - UTC) + 32.184 - delta UT1 at that same date, the same input written the way Horologium consumes it."
+        }
+      },
+      "configuration": {
+        "precision": "standard"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1": {
+              "unit": "ns",
+              "count": 12,
+              "max": 0.00466116,
+              "rms": 0.00190163,
+              "p99": 0.00466116,
+              "tolerance": 1,
+              "rms_tolerance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ut1_conversions_exact",
+      "description": "TAI converted to UT1 at exact precision with the delta T of each case, against astropy",
+      "reference": {
+        "fixture": "test/fixtures/ut1_conversions.json",
+        "source": {
+          "astropy": "7.2.0",
+          "pyerfa": "2.0.1.5",
+          "iers": "0.3.0",
+          "method": "astropy.time.Time(jd1, jd2, format='jd', scale='tai') with delta_ut1_utc set to IERS::UT1.at(mjd:).ut1_utc read at the UTC date Horologium indexes delta T by, UT1 read as .ut1.jd1/.ut1.jd2. Each delta_t is (TAI - UTC) + 32.184 - delta UT1 at that same date, the same input written the way Horologium consumes it."
+        }
+      },
+      "configuration": {
+        "precision": "exact"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "ut1": {
+              "unit": "ns",
+              "count": 12,
+              "max": 0.0048484,
+              "rms": 0.00192753,
+              "p99": 0.0048484,
+              "tolerance": 1,
+              "rms_tolerance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "barycentric_model",
+      "description": "TDB - TT from the Fairhead and Bretagnon series against the INPOP21a time ephemeris, from 1900 to 2100 and from 2000 to 2050",
+      "reference": {
+        "fixture": "test/fixtures/inpop_time.json",
+        "source": {
+          "ephemeris": "INPOP21a, TDB version, 1900-2100 (inpop21a_time.bsp)",
+          "publisher": "LTE, Paris Observatory",
+          "url": "https://ftp.imcce.fr/pub/ephem/planets/inpop21a/",
+          "sha256": "b39d3faab00cd609685430e8f7f6c39c174341db24b387cad117199e11768687",
+          "reader": "ephem, unreleased, rhannequin/ruby-ephem@0c92e38",
+          "method": "Ephem::SPK#position_at(target: 1000000001, center: 1000000000, tdb: julian_date).x"
+        }
+      },
+      "configuration": {},
+      "within_tolerance": true,
+      "results": [
+        {
+          "within_tolerance": true,
+          "quantities": {
+            "tdb_minus_tt_1900_2100": {
+              "unit": "ns",
+              "count": 7307,
+              "max": 65.4508,
+              "rms": 32.5413,
+              "p99": 63.3433,
+              "tolerance": 70,
+              "rms_tolerance": 35
+            },
+            "tdb_minus_tt_2000_2050": {
+              "unit": "ns",
+              "count": 1826,
+              "max": 43.2485,
+              "rms": 29.5352,
+              "p99": 42.4949,
+              "tolerance": 45,
+              "rms_tolerance": 31
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

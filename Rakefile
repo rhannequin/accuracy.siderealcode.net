@@ -5,7 +5,7 @@ require "standard/rake"
 
 Minitest::TestTask.create
 
-desc "Build the page into _site from the release reports, or from REPORT " \
+desc "Build the pages into _site from the release reports, or from REPORT " \
   "(one or more paths separated by commas)"
 task :build do
   require_relative "lib/accuracy_site"
@@ -14,9 +14,14 @@ task :build do
   reports = if paths.any?
     paths.map { AccuracySite::Report.load(it) }
   else
-    release_reports = AccuracySite::ReleaseReports.new(directory: "data/astronoby")
-    release_reports.fetch
-    release_reports.all
+    AccuracySite::Library.all.flat_map do |library|
+      release_reports = AccuracySite::ReleaseReports.new(
+        directory: "data/#{library.name}",
+        repository: library.repository
+      )
+      release_reports.fetch
+      release_reports.all
+    end
   end
 
   if reports.any?
@@ -24,8 +29,7 @@ task :build do
     puts "Built #{reports.size} report(s) into _site"
   else
     FileUtils.rm_rf("_site")
-    puts "No release of #{AccuracySite::ReleaseReports::REPOSITORY} " \
-      "has an accuracy report yet, nothing to build"
+    puts "No release has an accuracy report yet, nothing to build"
   end
 end
 

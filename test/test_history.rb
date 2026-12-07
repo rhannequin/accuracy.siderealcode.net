@@ -15,7 +15,7 @@ class TestHistory < Minitest::Test
   def test_gives_the_largest_difference_of_a_check_in_a_release
     report = report_for(version: "0.13.0")
     history = AccuracySite::History.new([report])
-    horizontal = report.checks.find { it.name == "horizontal" }
+    horizontal = history.rows.find { it.check.name == "horizontal" }
 
     cell = history.cell(horizontal, report)
 
@@ -31,7 +31,7 @@ class TestHistory < Minitest::Test
     end
     newer = report_for(version: "0.14.0")
     history = AccuracySite::History.new([older, newer])
-    seasons = newer.checks.find { it.name == "seasons" }
+    seasons = history.rows.find { it.check.name == "seasons" }
 
     assert_includes history.checks.map(&:name), "seasons"
     assert_nil history.cell(seasons, older)
@@ -48,7 +48,7 @@ class TestHistory < Minitest::Test
     end
     older = report_for(version: "0.13.0")
     history = AccuracySite::History.new([older, newer])
-    seasons = older.checks.find { it.name == "seasons" }
+    seasons = history.rows.find { it.check.name == "seasons" }
 
     cell = history.cell(seasons, newer)
 
@@ -79,7 +79,7 @@ class TestHistory < Minitest::Test
       eclipses["results"].each { it["quantities"]["time"].merge!("max" => nil) }
     end
     history = AccuracySite::History.new([report])
-    eclipses = report.checks.find { it.name == "lunar_eclipses" }
+    eclipses = history.rows.find { it.check.name == "lunar_eclipses" }
 
     cell = history.cell(eclipses, report)
     html = AccuracySite::Page.new(history).render
@@ -96,7 +96,7 @@ class TestHistory < Minitest::Test
       horizontal["results"].first["quantities"]["range"]["max"] = 1_000.0
     end
     history = AccuracySite::History.new([report])
-    horizontal = report.checks.find { it.name == "horizontal" }
+    horizontal = history.rows.find { it.check.name == "horizontal" }
 
     assert history.cell(horizontal, report).within_tolerance
   end
@@ -107,7 +107,7 @@ class TestHistory < Minitest::Test
       seasons["results"].first["missing"] = [{"time" => "2030-03-20T13:52:00.0Z", "observer" => nil}]
     end
     history = AccuracySite::History.new([report])
-    seasons = report.checks.find { it.name == "seasons" }
+    seasons = history.rows.find { it.check.name == "seasons" }
 
     refute history.cell(seasons, report).within_tolerance
   end
@@ -143,6 +143,56 @@ class TestHistory < Minitest::Test
 
     assert_includes html, %(<a href="https://github.com/rhannequin/astronoby/releases/tag/v0.14.0">0.14.0</a>)
     assert_includes html, %(<a href="https://github.com/rhannequin/astronoby/releases/tag/v0.13.0">0.13.0</a>)
+  end
+
+  def test_gives_one_row_per_quantity_for_the_other_libraries
+    report = AccuracySite::Report.load(FIXTURE_LIBRARY_REPORTS.fetch("iers"))
+    history = AccuracySite::History.new([report])
+    linear = history.rows.select { it.check.name == "c04_interpolation_linear" }
+
+    cell = history.cell(linear.first, report)
+
+    assert_equal %w[ut1_utc x y], linear.map(&:quantity)
+    assert_equal "µs", linear.first.unit
+    assert_in_delta 46, cell.value, 1
+    assert cell.within_tolerance
+  end
+
+  def test_colours_a_cell_over_its_rms_tolerance
+    report = AccuracySite::Report.load(FIXTURE_LIBRARY_REPORTS.fetch("iers"))
+    report.checks.first.results.first["quantities"]["ut1_utc"]["rms"] = 1_000.0
+    history = AccuracySite::History.new([report])
+    row = history.rows.first
+
+    refute history.cell(row, report).within_tolerance
+  end
+
+  def test_keeps_the_quantities_of_older_releases
+    older = AccuracySite::Report.load(FIXTURE_LIBRARY_REPORTS.fetch("horologium"))
+    data = JSON.parse(File.read(FIXTURE_LIBRARY_REPORTS.fetch("horologium")))
+    data["subject"]["version"] = "0.3.0"
+    model = data["checks"].find { it["name"] == "barycentric_model" }
+    quantities = model["results"].first["quantities"]
+    quantities["tdb_minus_tt_full"] = quantities.delete("tdb_minus_tt_1900_2100")
+    history = AccuracySite::History.new([older, AccuracySite::Report.new(data)])
+
+    names = history.rows.select { it.check.name == "barycentric_model" }.map(&:quantity)
+
+    assert_equal %w[tdb_minus_tt_2000_2050 tdb_minus_tt_full tdb_minus_tt_1900_2100], names
+  end
+
+  def test_keeps_a_row_for_a_check_without_results
+    data = JSON.parse(File.read(FIXTURE_LIBRARY_REPORTS.fetch("iers")))
+    data["checks"].first["results"] = []
+    report = AccuracySite::Report.new(data)
+    history = AccuracySite::History.new([report])
+    row = history.rows.first
+
+    cell = history.cell(row, report)
+
+    assert_nil row.quantity
+    assert_nil cell.value
+    refute cell.failed
   end
 
   private

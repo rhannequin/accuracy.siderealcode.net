@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="<%= locale.code %>">
+  <head>
+    <meta charset="utf-8">
+    <title><%= t("title", of: of_library) %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= t("libraries.#{library.name}.description", version: h(report.version)) %>">
+    <link rel="canonical" href="<%= url_for(locale) %>">
+<% Locale.all.each do |alternate| -%>
+    <link rel="alternate" hreflang="<%= alternate.code %>" href="<%= url_for(alternate) %>">
+<% end -%>
+    <link rel="icon" href="<%= asset("icon.svg") %>" type="image/svg+xml">
+    <link rel="icon" href="<%= asset("icon.png") %>" type="image/png">
+    <link rel="stylesheet" href="<%= asset("styles.css") %>">
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="navigation">
+<% if libraries.size > 1 -%>
+        <nav class="libraries" aria-label="<%= t("navigation.libraries") %>">
+<% libraries.each do |other| -%>
+<% if other == library -%>
+          <a href="<%= library_href(other) %>" aria-current="page"><%= h other.title %></a>
+<% else -%>
+          <a href="<%= library_href(other) %>"><%= h other.title %></a>
+<% end -%>
+<% end -%>
+        </nav>
+<% end -%>
+        <nav class="languages" aria-label="<%= t("navigation.languages") %>">
+<% other_locales.each do |other| -%>
+          <a href="<%= href_for(other) %>" hreflang="<%= other.code %>" lang="<%= other.code %>"><%= h other.name %></a>
+<% end -%>
+        </nav>
+      </div>
+
+<%= @content -%>
+    </div>
+  </body>
+</html>

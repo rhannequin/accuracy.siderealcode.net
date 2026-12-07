@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T09:47:31Z",
+  "complete": true,
+  "subject": {
+    "name": "ephem",
+    "version": "0.6.0",
+    "commit": "3cab23877e185985100602c351a93a861ab0603d",
+    "dirty": true,
+    "ruby": "4.0.5",
+    "dependencies": {
+      "zlib": "3.2.3"
+    }
+  },
+  "checks": [
+    {
+      "name": "jplephem_de405",
+      "description": "DE405 against jplephem, every day from 2000 to 2050, relative to the Solar System Barycenter",
+      "reference": {
+        "name": "jplephem",
+        "url": "https://pypi.org/project/jplephem/",
+        "fixture": "lib/ephem/tasks/data/jplephem_2000_de405_*.csv"
+      },
+      "configuration": {
+        "kernel": "lib/ephem/tasks/kernels/de405_excerpt.bsp",
+        "center": "solar_system_barycenter",
+        "timescale": "TDB"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "mercury_barycenter",
+          "naif_id": 1,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 0.00000000139698,
+              "rms": 2.60969e-10,
+              "p99": 9.31323e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "venus_barycenter",
+          "naif_id": 2,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 9.31323e-10,
+              "rms": 1.93562e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "earth_moon_barycenter",
+          "naif_id": 3,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.61879e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "mars_barycenter",
+          "naif_id": 4,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.26381e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "jupiter_barycenter",
+          "naif_id": 5,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 7.06099e-11,
+              "p99": 2.32831e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "saturn_barycenter",
+          "naif_id": 6,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 5.36399e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "uranus_barycenter",
+          "naif_id": 7,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 3.54493e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "neptune_barycenter",
+          "naif_id": 8,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.99112e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "pluto_barycenter",
+          "naif_id": 9,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.71257e-11,
+              "p99": 5.82077e-11,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "sun",
+          "naif_id": 10,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.27374e-13,
+              "rms": 6.78613e-14,
+              "p99": 2.27374e-13,
+              "tolerance": 0.000000002
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "jplephem_de421",
+      "description": "DE421 against jplephem, every day from 2000 to 2050, relative to the Solar System Barycenter",
+      "reference": {
+        "name": "jplephem",
+        "url": "https://pypi.org/project/jplephem/",
+        "fixture": "lib/ephem/tasks/data/jplephem_2000_de421_*.csv"
+      },
+      "configuration": {
+        "kernel": "lib/ephem/tasks/kernels/de421_excerpt.bsp",
+        "center": "solar_system_barycenter",
+        "timescale": "TDB"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "mercury_barycenter",
+          "naif_id": 1,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 0.00000000139698,
+              "rms": 2.61085e-10,
+              "p99": 9.31323e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "venus_barycenter",
+          "naif_id": 2,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 9.31323e-10,
+              "rms": 1.95021e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "earth_moon_barycenter",
+          "naif_id": 3,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 6.98492e-10,
+              "rms": 1.62203e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "mars_barycenter",
+          "naif_id": 4,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.25094e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "jupiter_barycenter",
+          "naif_id": 5,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 7.0402e-11,
+              "p99": 2.32831e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "saturn_barycenter",
+          "naif_id": 6,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 5.36308e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "uranus_barycenter",
+          "naif_id": 7,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 3.5544e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "neptune_barycenter",
+          "naif_id": 8,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.99031e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "pluto_barycenter",
+          "naif_id": 9,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.73232e-11,
+              "p99": 5.82077e-11,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "sun",
+          "naif_id": 10,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.27374e-13,
+              "rms": 6.77473e-14,
+              "p99": 2.27374e-13,
+              "tolerance": 0.000000002
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "jplephem_de430t",
+      "description": "DE430t against jplephem, every day from 2000 to 2050, relative to the Solar System Barycenter",
+      "reference": {
+        "name": "jplephem",
+        "url": "https://pypi.org/project/jplephem/",
+        "fixture": "lib/ephem/tasks/data/jplephem_2000_de430t_*.csv"
+      },
+      "configuration": {
+        "kernel": "lib/ephem/tasks/kernels/de430t_excerpt.bsp",
+        "center": "solar_system_barycenter",
+        "timescale": "TDB"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "mercury_barycenter",
+          "naif_id": 1,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 0.00000000139698,
+              "rms": 2.60658e-10,
+              "p99": 9.31323e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "venus_barycenter",
+          "naif_id": 2,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 9.31323e-10,
+              "rms": 1.94632e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "earth_moon_barycenter",
+          "naif_id": 3,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.61267e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "mars_barycenter",
+          "naif_id": 4,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.25249e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "jupiter_barycenter",
+          "naif_id": 5,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 7.02942e-11,
+              "p99": 2.32831e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "saturn_barycenter",
+          "naif_id": 6,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 5.37251e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "uranus_barycenter",
+          "naif_id": 7,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 3.54005e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "neptune_barycenter",
+          "naif_id": 8,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.9724e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "pluto_barycenter",
+          "naif_id": 9,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.71296e-11,
+              "p99": 5.82077e-11,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "sun",
+          "naif_id": 10,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.27374e-13,
+              "rms": 6.77354e-14,
+              "p99": 2.27374e-13,
+              "tolerance": 0.000000002
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "jplephem_de440s",
+      "description": "DE440s against jplephem, every day from 2000 to 2050, relative to the Solar System Barycenter",
+      "reference": {
+        "name": "jplephem",
+        "url": "https://pypi.org/project/jplephem/",
+        "fixture": "lib/ephem/tasks/data/jplephem_2000_de440s_*.csv"
+      },
+      "configuration": {
+        "kernel": "lib/ephem/tasks/kernels/de440s_excerpt.bsp",
+        "center": "solar_system_barycenter",
+        "timescale": "TDB"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "mercury_barycenter",
+          "naif_id": 1,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 0.00000000139698,
+              "rms": 2.62583e-10,
+              "p99": 9.31323e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "venus_barycenter",
+          "naif_id": 2,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 9.31323e-10,
+              "rms": 1.9247e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "earth_moon_barycenter",
+          "naif_id": 3,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 4.65661e-10,
+              "rms": 1.61655e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "mars_barycenter",
+          "naif_id": 4,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 6.98492e-10,
+              "rms": 1.25311e-10,
+              "p99": 4.65661e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "jupiter_barycenter",
+          "naif_id": 5,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 3.49246e-10,
+              "rms": 7.00818e-11,
+              "p99": 2.32831e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "saturn_barycenter",
+          "naif_id": 6,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.32831e-10,
+              "rms": 5.39764e-11,
+              "p99": 2.32831e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "uranus_barycenter",
+          "naif_id": 7,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 3.5511e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "neptune_barycenter",
+          "naif_id": 8,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.98409e-11,
+              "p99": 1.16415e-10,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "pluto_barycenter",
+          "naif_id": 9,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 1.16415e-10,
+              "rms": 2.72266e-11,
+              "p99": 5.82077e-11,
+              "tolerance": 0.000000002
+            }
+          }
+        },
+        {
+          "body": "sun",
+          "naif_id": 10,
+          "count": 18263,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "km",
+              "per_component": true,
+              "max": 0.0,
+              "rms": 0.0,
+              "p99": 0.0,
+              "tolerance": 0.0
+            },
+            "velocity": {
+              "unit": "km/d",
+              "per_component": true,
+              "max": 2.27374e-13,
+              "rms": 6.76873e-14,
+              "p99": 2.27374e-13,
+              "tolerance": 0.000000002
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "testpo_inpop21a",
+      "description": "INPOP21a against the IMCCE testpo file, 2000 to 2050, grouped by target body over every center of the file",
+      "reference": {
+        "name": "IMCCE testpo",
+        "url": "https://ftp.imcce.fr/pub/ephem/planets/",
+        "fixture": "lib/ephem/tasks/data/testpo.INPOP21A_TDB"
+      },
+      "configuration": {
+        "kernel": "lib/ephem/tasks/kernels/inpop21a_excerpt.bsp",
+        "timescale": "TDB"
+      },
+      "within_tolerance": true,
+      "results": [
+        {
+          "body": "solar_system_barycenter",
+          "naif_id": 0,
+          "count": 1404,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 5.77316e-15,
+              "rms": 4.5726e-16,
+              "p99": 2.44249e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 7.84442e-15,
+              "rms": 5.28246e-16,
+              "p99": 2.05738e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "mercury_barycenter",
+          "naif_id": 1,
+          "count": 1434,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 8.61599e-16,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 9.19056e-15,
+              "rms": 6.59598e-16,
+              "p99": 3.17801e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "venus_barycenter",
+          "naif_id": 2,
+          "count": 1392,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 6.66134e-15,
+              "rms": 7.99918e-16,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 7.15573e-15,
+              "rms": 5.45223e-16,
+              "p99": 2.44076e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "earth_moon_barycenter",
+          "naif_id": 3,
+          "count": 1474,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 8.44289e-16,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 1.15448e-14,
+              "rms": 6.38742e-16,
+              "p99": 2.77393e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "mars_barycenter",
+          "naif_id": 4,
+          "count": 1372,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 9.12678e-16,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 5.71244e-15,
+              "rms": 4.69224e-16,
+              "p99": 2.49236e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "jupiter_barycenter",
+          "naif_id": 5,
+          "count": 1407,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 9.95307e-16,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 6.35516e-15,
+              "rms": 4.73047e-16,
+              "p99": 2.38698e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "saturn_barycenter",
+          "naif_id": 6,
+          "count": 1421,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.99361e-15,
+              "rms": 1.15926e-15,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 1.03802e-14,
+              "rms": 7.25947e-16,
+              "p99": 3.21683e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "uranus_barycenter",
+          "naif_id": 7,
+          "count": 1421,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 1.46814e-15,
+              "p99": 7.10543e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 4.441e-15,
+              "rms": 5.13729e-16,
+              "p99": 3.06352e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "neptune_barycenter",
+          "naif_id": 8,
+          "count": 1415,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 1.56968e-15,
+              "p99": 7.10543e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 9.61601e-15,
+              "rms": 6.85782e-16,
+              "p99": 3.2062e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "pluto_barycenter",
+          "naif_id": 9,
+          "count": 1357,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 2.02541e-15,
+              "p99": 7.10543e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 7.17482e-15,
+              "rms": 4.88014e-16,
+              "p99": 2.19789e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "sun",
+          "naif_id": 10,
+          "count": 1410,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 9.76996e-15,
+              "rms": 1.01819e-15,
+              "p99": 3.55271e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 1.17235e-14,
+              "rms": 6.23923e-16,
+              "p99": 2.12287e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "moon",
+          "naif_id": 301,
+          "count": 1395,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.99361e-15,
+              "rms": 1.23443e-15,
+              "p99": 5.32907e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 1.04187e-14,
+              "rms": 1.33551e-15,
+              "p99": 5.63438e-15,
+              "tolerance": 1e-13
+            }
+          }
+        },
+        {
+          "body": "earth",
+          "naif_id": 399,
+          "count": 1361,
+          "within_tolerance": true,
+          "quantities": {
+            "position": {
+              "unit": "au",
+              "per_component": true,
+              "max": 7.10543e-15,
+              "rms": 1.27912e-15,
+              "p99": 4.60743e-15,
+              "tolerance": 1e-13
+            },
+            "velocity": {
+              "unit": "au/d",
+              "per_component": true,
+              "max": 1.21292e-14,
+              "rms": 1.42561e-15,
+              "p99": 5.58234e-15,
+              "tolerance": 1e-13
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

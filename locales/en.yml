@@ -5,8 +5,7 @@ thousands_separator: ","
 not_available: n/a
 date: "%{day} %{month} %{year}"
 months: [January, February, March, April, May, June, July, August, September, October, November, December]
-title: Accuracy of Astronoby
-description: How close Astronoby %{version} is to Opale, the ephemeris service of the Paris Observatory, step by step.
+title: Accuracy %{of}
 intro: >-
   %{astronoby} is a Ruby library for astronomical calculations.
   This page compares it, one step of the calculation at a time, with %{opale}, the ephemeris service of the %{observatory}.
@@ -92,12 +91,107 @@ reproduce:
   ephemeris: Ephemeris
   unknown: unknown
   not_loaded: not loaded
+navigation:
+  libraries: Libraries
+  languages: Languages
+libraries:
+  astronoby:
+    of: of Astronoby
+    description: How close Astronoby %{version} is to Opale, the ephemeris service of the Paris Observatory, step by step.
+  ephem:
+    of: of Ephem
+    description: How close Ephem %{version} is to jplephem and to the testpo file of INPOP.
+    intro: >-
+      %{library} is a Ruby library that reads planetary ephemerides in the SPICE SPK format, such as the DE series of JPL and INPOP from the Paris Observatory.
+      This page compares its positions and velocities with jplephem, the Python library by Brandon Rhodes, for four DE ephemerides, and with the testpo file published with INPOP21a.
+  iers:
+    of: of iers
+    description: How close iers %{version} is to the IERS series, interp.f, ERFA and the Connaissance des temps.
+    intro: >-
+      %{library} is a Ruby library that reads the Earth orientation parameters of the IERS, UT1 − UTC and polar motion, and computes the rotation of the Earth from them.
+      This page compares its interpolation with the C04 series and the IERS routine interp.f, and its rotation angles and matrices with ERFA and the Connaissance des temps.
+  horologium:
+    of: of Horologium
+    description: How close Horologium %{version} is to astropy and to the time ephemeris of INPOP21a.
+    intro: >-
+      %{library} is a Ruby library that converts dates between time scales: UTC, TAI, TT, TDB, TCG, TCB, GPS and UT1.
+      This page compares its conversions with astropy, and its TDB − TT model with the time ephemeris of INPOP21a.
+library:
+  heading: Checks
+  intro: >-
+    Each check compares the library with a reference over many cases.
+    For each quantity, the table gives the largest difference, its root mean square and 99th percentile, and the tolerances the tests enforce.
+    A red row is over one of them.
+  per_component: Positions and velocities are compared component by component, x, y and z, as their tolerances are.
+  quantity: Quantity
+  cases: Cases
+  rms_tolerance: RMS tolerance
+  varies: varies
+  reference: Reference
+  source: Reference data
+  history: >-
+    The largest difference of each quantity of each check in each release %{of}, since the first release that published a report.
+    A red cell means that difference, or its root mean square, is over its tolerance.
+  reproduce: The comparison reads reference values stored in the repository, so once the gems are installed it needs neither the network nor the reference software.
+  report: It writes the report this page is built from to %{path}.
+  built: Built by %{author} from the report attached to each release %{of}.
 footer:
   credit: "Reference data: %{credit}. See the %{licence}."
   licence: Licence Ouverte
   built: Built by %{author} from the report attached to each release of Astronoby.
-bodies: {}
-checks: {}
+bodies:
+  sun: Sun
+  mercury_barycenter: Mercury barycentre
+  venus_barycenter: Venus barycentre
+  earth_moon_barycenter: "Earth-Moon barycentre"
+  earth: Earth
+  moon: Moon
+  mars_barycenter: Mars barycentre
+  jupiter_barycenter: Jupiter barycentre
+  saturn_barycenter: Saturn barycentre
+  uranus_barycenter: Uranus barycentre
+  neptune_barycenter: Neptune barycentre
+  pluto_barycenter: Pluto barycentre
+  solar_system_barycenter: Solar System barycentre
+checks:
+  jplephem_de405: DE405 against jplephem
+  jplephem_de421: DE421 against jplephem
+  jplephem_de430t: DE430t against jplephem
+  jplephem_de440s: DE440s against jplephem
+  testpo_inpop21a: INPOP21a against its testpo file
+  c04_interpolation_linear: Linear interpolation of C04
+  c04_interpolation_lagrange_4: "4-point Lagrange interpolation of C04"
+  c04_interpolation_lagrange_6: "6-point Lagrange interpolation of C04"
+  c04_interpolation_lagrange_8: "8-point Lagrange interpolation of C04"
+  interp_f_lagint: Interpolation against interp.f
+  interp_f_sub_daily: "interp.f with its sub-daily terms"
+  erfa_rotation: Rotation of the Earth against ERFA
+  cdt_era: Earth rotation angle against the Connaissance des temps
+  scale_conversions_standard: Time scales, standard precision
+  scale_conversions_exact: Time scales, exact precision
+  utc_conversions: UTC to TAI
+  ut1_conversions_standard: TAI to UT1, standard precision
+  ut1_conversions_exact: TAI to UT1, exact precision
+  barycentric_model: TDB − TT model against INPOP21a
 event_names:
   greatest: Greatest eclipse
   upperTransit: Transit
+quantities:
+  position: Position
+  velocity: Velocity
+  ut1_utc: UT1 − UTC
+  x: Pole x
+  y: Pole y
+  era: Earth rotation angle
+  gmst: GMST
+  polar_motion_matrix: Polar motion matrix
+  terrestrial_rotation: Terrestrial rotation matrix
+  tt: TT
+  tdb: TDB
+  tcg: TCG
+  tcb: TCB
+  gps: GPS
+  tai: TAI
+  ut1: UT1
+  tdb_minus_tt_1900_2100: TDB − TT, 1900 to 2100
+  tdb_minus_tt_2000_2050: TDB − TT, 2000 to 2050

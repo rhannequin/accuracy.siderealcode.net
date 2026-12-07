@@ -34,16 +34,16 @@ module AccuracySite
       t("path")
     end
 
-    def root
-      "../" * (path.count("/") - 1)
-    end
-
     def body(name)
       translate("bodies", name) { name }
     end
 
     def check(check)
       translate("checks", check.name) { check.description }
+    end
+
+    def quantity(name)
+      translate("quantities", name) { name.tr("_", " ").capitalize }
     end
 
     def event(name)

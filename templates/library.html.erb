@@ -1,0 +1,195 @@
+      <header class="intro">
+        <h1><%= t("title", of: of_library) %></h1>
+        <p><%= t("libraries.#{library.name}.intro", library: link(library.title, library.url)) %></p>
+        <p class="summary">
+          <%= t("measured", release: link("#{library.title} #{report.version}", release_url), date: date(report.generated_at)) %>
+          <%= verdict %>
+        </p>
+<% if report.dirty? -%>
+        <p class="warning"><%= t("dirty") %></p>
+<% end -%>
+<% unless report.complete? -%>
+        <p class="warning"><%= t("partial") %></p>
+<% end -%>
+      </header>
+
+      <main>
+        <section>
+          <h2><%= t("library.heading") %></h2>
+          <p><%= t("library.intro") %></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><%= t("history.check") %></th>
+                  <th scope="col"><%= t("library.quantity") %></th>
+                  <th scope="col"><%= t("history.unit") %></th>
+                  <th scope="col" class="number"><%= t("columns.max") %></th>
+                  <th scope="col" class="number"><%= t("columns.rms") %></th>
+                  <th scope="col" class="number"><%= t("columns.p99") %></th>
+                  <th scope="col" class="number"><%= t("columns.tolerance") %></th>
+<% if report.checks.any?(&:rms_tolerances?) -%>
+                  <th scope="col" class="number"><%= t("library.rms_tolerance") %></th>
+<% end -%>
+                </tr>
+              </thead>
+<% report.checks.reject(&:error).each do |check| -%>
+              <tbody>
+<% names = check.quantity_names.empty? ? [nil] : check.quantity_names -%>
+<% names.each_with_index do |name, index| -%>
+                <tr class="<%= status(name.nil? || check.quantity_within_tolerance?(name)) %>">
+<% if index.zero? -%>
+                  <th scope="rowgroup" rowspan="<%= names.size %>"><a href="#<%= h check.name %>"><%= check_name(check) %></a></th>
+<% end -%>
+                  <td><%= quantity_name(name) if name %></td>
+                  <td><%= h check.unit(name) %></td>
+                  <td class="number"><%= figure(check.largest_of(name, "max")) %></td>
+                  <td class="number"><%= figure(check.largest_of(name, "rms")) %></td>
+                  <td class="number"><%= figure(check.largest_of(name, "p99")) %></td>
+                  <td class="number"><%= tolerances(check.tolerances(name)) %></td>
+<% if report.checks.any?(&:rms_tolerances?) -%>
+                  <td class="number"><%= tolerances(check.rms_tolerances(name)) %></td>
+<% end -%>
+                </tr>
+<% end -%>
+              </tbody>
+<% end -%>
+            </table>
+          </div>
+<% if report.checks.any?(&:per_component?) -%>
+          <p><%= t("library.per_component") %></p>
+<% end -%>
+
+<% report.checks.reject(&:error).each do |check| -%>
+          <details id="<%= h check.name %>">
+            <summary><%= check_name(check) %> <span class="muted">(<%= h check.name %>)</span></summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+<% if check.bodies? -%>
+                    <th scope="col"><%= t("columns.body") %></th>
+<% end -%>
+                    <th scope="col"><%= t("library.quantity") %></th>
+                    <th scope="col" class="number"><%= t("library.cases") %></th>
+                    <th scope="col" class="number"><%= t("columns.max") %></th>
+                    <th scope="col" class="number"><%= t("columns.rms") %></th>
+                    <th scope="col" class="number"><%= t("columns.p99") %></th>
+                    <th scope="col" class="number"><%= t("columns.tolerance") %></th>
+<% if check.rms_tolerances? -%>
+                    <th scope="col" class="number"><%= t("library.rms_tolerance") %></th>
+<% end -%>
+                  </tr>
+                </thead>
+                <tbody>
+<% check.results.each do |result| -%>
+<% result.fetch("quantities").each do |name, quantity| -%>
+                  <tr class="<%= status(Check.within?(quantity)) %>">
+<% if check.bodies? -%>
+                    <th scope="row"><%= body_name(result["body"]) if result["body"] %></th>
+                    <td><%= quantity_name(name) %> (<%= h quantity["unit"] %>)</td>
+<% else -%>
+                    <th scope="row"><%= quantity_name(name) %> (<%= h quantity["unit"] %>)</th>
+<% end -%>
+                    <td class="number"><%= count(quantity["count"] || result.fetch("count")) %></td>
+                    <td class="number"><%= figure(quantity["max"]) %></td>
+                    <td class="number"><%= figure(quantity["rms"]) %></td>
+                    <td class="number"><%= figure(quantity["p99"]) %></td>
+                    <td class="number"><%= tolerance(quantity["tolerance"]) %></td>
+<% if check.rms_tolerances? -%>
+                    <td class="number"><%= quantity["rms_tolerance"].nil? ? "" : tolerance(quantity["rms_tolerance"]) %></td>
+<% end -%>
+                  </tr>
+<% end -%>
+<% end -%>
+                </tbody>
+              </table>
+            </div>
+            <dl class="facts">
+<% if check.reference["name"] -%>
+              <dt><%= t("library.reference") %></dt>
+              <dd><% if check.reference["url"] %><%= link(check.reference["name"], check.reference["url"]) %><% else %><%= h check.reference["name"] %><% end %></dd>
+<% end -%>
+<% if check.reference["fixture"] -%>
+              <dt><%= t("provenance.fixture") %></dt>
+              <dd><a href="<%= source_url(check.reference["fixture"]) %>"><code><%= h check.reference["fixture"] %></code></a></dd>
+<% end -%>
+<% unless check.configuration.compact.empty? -%>
+              <dt><%= t("provenance.configuration") %></dt>
+              <dd><code><%= h configuration(check) %></code></dd>
+<% end -%>
+<% if check.reference["source"] -%>
+              <dt><%= t("library.source") %></dt>
+              <dd><%= source(check.reference["source"]) %></dd>
+<% end -%>
+            </dl>
+          </details>
+<% end -%>
+        </section>
+
+        <section id="history">
+          <h2><%= t("history.heading") %></h2>
+          <p><%= t("library.history", of: of_library) %></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><%= t("history.check") %></th>
+                  <th scope="col"><%= t("history.unit") %></th>
+<% history.reports.each do |past| -%>
+                  <th scope="col" class="number"><a href="<%= release_url(past.version) %>"><%= h past.version %></a></th>
+<% end -%>
+                </tr>
+              </thead>
+              <tbody>
+<% history.rows.each do |row| -%>
+                <tr>
+                  <th scope="row"><% if detailed?(row.check) %><a href="#<%= h row.check.name %>"><%= history_label(row) %></a><% else %><%= history_label(row) %><% end %></th>
+                  <td><%= h row.unit %></td>
+<% history.reports.each do |past| -%>
+<% cell = history.cell(row, past) -%>
+                  <td class="number <%= status(cell.within_tolerance) if cell %>"><%= history_cell(cell) %></td>
+<% end -%>
+                </tr>
+<% end -%>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+<% if report.failed_checks.any? -%>
+        <section>
+          <h2><%= t("failed.heading") %></h2>
+          <ul class="list">
+<% report.failed_checks.each do |check| -%>
+            <li><%= check_name(check) %> (<%= h check.name %>): <code><%= h check.error %></code></li>
+<% end -%>
+          </ul>
+        </section>
+<% end -%>
+
+        <section>
+          <h2><%= t("reproduce.heading") %></h2>
+          <p><%= t("library.reproduce") %></p>
+          <pre><code>git clone <%= library.url %>.git
+cd <%= h library.clone_directory %>
+git checkout <%= h tree %>
+bundle install
+<%= h library.command %></code></pre>
+          <p><%= t("library.report", path: "<code>tmp/accuracy/report.json</code>") %></p>
+          <dl class="facts">
+            <dt><%= t("reproduce.commit") %></dt>
+            <dd><% if report.commit %><a href="<%= commit_url %>"><code><%= h report.commit[0, 7] %></code></a><% else %><%= t("reproduce.unknown") %><% end %></dd>
+            <dt><%= t("reproduce.ruby") %></dt>
+            <dd><%= h report.ruby %></dd>
+<% report.dependencies.each do |name, version| -%>
+            <dt><%= h name %></dt>
+            <dd><%= version ? h(version) : t("reproduce.not_loaded") %></dd>
+<% end -%>
+          </dl>
+        </section>
+      </main>
+
+      <footer>
+        <p><%= t("library.built", author: link("Rémy Hannequin", AUTHOR_URL), of: of_library) %></p>
+      </footer>

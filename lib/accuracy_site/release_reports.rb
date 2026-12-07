@@ -2,12 +2,15 @@
 
 module AccuracySite
   class ReleaseReports
-    REPOSITORY = "rhannequin/astronoby"
     ASSET = "accuracy-report.json"
-    RELEASES_URL = "https://api.github.com/repos/#{REPOSITORY}/releases?per_page=100"
 
-    def initialize(directory:, github: GitHub.new)
+    def self.releases_url(repository)
+      "https://api.github.com/repos/#{repository}/releases?per_page=100"
+    end
+
+    def initialize(directory:, repository:, github: GitHub.new)
       @directory = directory
+      @repository = repository
       @github = github
     end
 
@@ -15,7 +18,7 @@ module AccuracySite
       FileUtils.rm_rf(@directory)
       FileUtils.mkdir_p(@directory)
 
-      JSON.parse(@github.get(RELEASES_URL)).each do |release|
+      JSON.parse(@github.get(self.class.releases_url(@repository))).each do |release|
         asset = release.fetch("assets").find { it.fetch("name") == ASSET }
         next unless asset
 
